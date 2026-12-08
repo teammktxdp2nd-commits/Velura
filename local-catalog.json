@@ -1,0 +1,1701 @@
+{
+  "catalog": {
+    "categories": [
+      {
+        "id": 1,
+        "slug": "bras",
+        "name": {
+          "en": "Bras",
+          "tl": "Bra"
+        },
+        "image": "/banners/cat-bras.jpg",
+        "sort": 1,
+        "active": true
+      },
+      {
+        "id": 2,
+        "slug": "panties",
+        "name": {
+          "en": "Panties",
+          "tl": "Panty"
+        },
+        "image": "/banners/cat-panties.jpg",
+        "sort": 2,
+        "active": true
+      },
+      {
+        "id": 3,
+        "slug": "shapewear",
+        "name": {
+          "en": "Shapewear",
+          "tl": "Shapewear"
+        },
+        "image": "/banners/cat-shapewear.jpg",
+        "sort": 3,
+        "active": true
+      }
+    ],
+    "colors": [
+      {
+        "id": 1,
+        "key": "BLACK",
+        "name": {
+          "en": "Black",
+          "tl": "Itim"
+        },
+        "hex": "#1f1b1a",
+        "sort": 0
+      },
+      {
+        "id": 6,
+        "key": "NUDE",
+        "name": {
+          "en": "Nude",
+          "tl": "Nude"
+        },
+        "hex": "#d9b99b",
+        "sort": 0
+      },
+      {
+        "id": 11,
+        "key": "PURPLE",
+        "name": {
+          "en": "Purple",
+          "tl": "Lila"
+        },
+        "hex": "#8e6c9a",
+        "sort": 0
+      },
+      {
+        "id": 28,
+        "key": "GREEN",
+        "name": {
+          "en": "Green",
+          "tl": "Berde"
+        },
+        "hex": "#8fa98a",
+        "sort": 0
+      },
+      {
+        "id": 44,
+        "key": "BROWN",
+        "name": {
+          "en": "Brown",
+          "tl": "Brown"
+        },
+        "hex": "#897162",
+        "sort": 0
+      },
+      {
+        "id": 49,
+        "key": "WHITE",
+        "name": {
+          "en": "Ivory",
+          "tl": "Ivory"
+        },
+        "hex": "#eae5da",
+        "sort": 0
+      },
+      {
+        "id": 77,
+        "key": "BLUE",
+        "name": {
+          "en": "Blue",
+          "tl": "Blue"
+        },
+        "hex": "#788295",
+        "sort": 0
+      },
+      {
+        "id": 81,
+        "key": "GREY",
+        "name": {
+          "en": "Grey",
+          "tl": "Grey"
+        },
+        "hex": "#788295",
+        "sort": 0
+      }
+    ],
+    "products": [
+      {
+        "id": 1,
+        "slug": "velura-velvet-aura-double-lift-bra",
+        "code": "AL62",
+        "pos_product_id": "9d8f3519-29b8-4043-a202-69de3f06a8ed",
+        "category_id": 1,
+        "name": {
+          "en": "Velura Velvet Aura Double-Lift Bra",
+          "tl": "Velura Velvet Aura Double-Lift Bra"
+        },
+        "short_desc": {
+          "en": "Wire-free French lace shaping bra with double lift and full coverage.",
+          "tl": "Wire-free na French lace shaping bra na may double lift at full coverage."
+        },
+        "description": {
+          "en": "A wire-free shaping bra in soft French lace that lifts and gathers from every side. Full coverage keeps you smooth under any outfit, while the breathable fabric keeps you comfortable from morning to night.",
+          "tl": "Wire-free na shaping bra sa malambot na French lace na nag-aangat at nag-iipon mula sa bawat gilid. Dahil full coverage, makinis ka sa kahit anong suot, at presko ang tela mula umaga hanggang gabi."
+        },
+        "highlights": {
+          "en": "Double lift that supports the upper bust\nNo slipping, no visible straps\nSmooth back with no bulges\nWire-free and gentle on the skin\nBreathable with over 1,000 air holes",
+          "tl": "Double lift na sumusuporta sa itaas ng dibdib\nHindi dumudulas, walang kitang strap\nMakinis na likod, walang umbok\nWire-free at banayad sa balat\nPresko, may mahigit 1,000 butas para sa hangin"
+        },
+        "material": "French lace, spandex",
+        "price": 700,
+        "compare_price": 1400,
+        "images": [
+          "https://content.pancake.vn/2-2611/2026/11/12/f15c76656d5732b05cd58e2eff47b716ad82bf19.webp"
+        ],
+        "size_chart": [
+          {
+            "size": "L",
+            "weight": "45–55 kg"
+          },
+          {
+            "size": "XL",
+            "weight": "56–65 kg"
+          },
+          {
+            "size": "2XL",
+            "weight": "66–75 kg"
+          },
+          {
+            "size": "3XL",
+            "weight": "76–90 kg"
+          }
+        ],
+        "tags": [],
+        "active": true,
+        "featured": true,
+        "is_new": true,
+        "sold_base": 0,
+        "sort": 0,
+        "created_at": "2026-12-03T01:49:16.875+00:00",
+        "updated_at": "2026-12-03T01:49:16.875+00:00"
+      },
+      {
+        "id": 2,
+        "slug": "velura-lift-and-shape-bra",
+        "code": "AL23",
+        "pos_product_id": "e541d3c9-fd6d-476b-acc8-d4a6301e79a3",
+        "category_id": 1,
+        "name": {
+          "en": "Velura Lift & Shape Bra",
+          "tl": "Velura Lift & Shape Bra"
+        },
+        "short_desc": {
+          "en": "Seamless lift bra with lace back, fixed cups and double straps.",
+          "tl": "Seamless na lift bra na may lace sa likod, fixed cups at double strap."
+        },
+        "description": {
+          "en": "A seamless everyday bra that lifts and shapes. Fixed cups hold their form, the lace back stays smooth and pretty, and double shoulder straps give steady support all day.",
+          "tl": "Seamless na pang-araw-araw na bra na nag-aangat at humuhubog. Hindi nagbabago ang hugis ng fixed cups, makinis at maganda ang lace sa likod, at matatag ang suporta ng double strap buong araw."
+        },
+        "highlights": {
+          "en": "Lifts and supports the upper bust\nDouble shoulder straps for strong support\nLace back stays smooth, no bulges\nHigh stretch, no pressure or underarm irritation\nBreathable all day",
+          "tl": "Nag-aangat at sumusuporta sa itaas ng dibdib\nDouble strap para sa matibay na suporta\nMakinis ang lace sa likod, walang umbok\nMataas ang stretch, walang ipit o kati sa kili-kili\nPresko buong araw"
+        },
+        "material": "Nylon, spandex, lace",
+        "price": 700,
+        "compare_price": 1400,
+        "images": [
+          "/uploads/mx93p8cx-0d7af739a77162a3.png",
+          "/uploads/mx93pele-bb7069c8ceab4f93.png",
+          "/uploads/mx93penf-8d20e22841475b79.png",
+          "/uploads/mx93pepm-80acd1e0404fdf43.png",
+          "/uploads/mx93pers-265437ad99260cb4.png",
+          "/uploads/mx93petq-46a80806ca1adb6d.png"
+        ],
+        "size_chart": [
+          {
+            "size": "L",
+            "weight": "45–60 kg"
+          },
+          {
+            "size": "XL",
+            "weight": "60–70 kg"
+          },
+          {
+            "size": "2XL",
+            "weight": "70–80 kg"
+          },
+          {
+            "size": "3XL",
+            "weight": "80–90 kg"
+          }
+        ],
+        "tags": [],
+        "active": true,
+        "featured": true,
+        "is_new": false,
+        "sold_base": 0,
+        "sort": 0,
+        "created_at": "2026-12-03T01:49:17.142+00:00",
+        "updated_at": "2026-12-04T14:51:30.562+00:00"
+      },
+      {
+        "id": 34,
+        "slug": "al03-ribbed-everyday-bra",
+        "code": "AL03",
+        "pos_product_id": "52c373e3-b318-4d22-a162-646453f70763",
+        "category_id": 1,
+        "name": {
+          "en": "Ribbed Everyday Bra",
+          "tl": "Ribbed Everyday Bra"
+        },
+        "short_desc": {
+          "en": "A ribbed finish, a gently curved neckline, and adjustable wide straps.",
+          "tl": "A ribbed finish, a gently curved neckline, and adjustable wide straps."
+        },
+        "description": {
+          "en": "A ribbed finish, a gently curved neckline, and adjustable wide straps.",
+          "tl": "A ribbed finish, a gently curved neckline, and adjustable wide straps."
+        },
+        "highlights": {
+          "en": "",
+          "tl": ""
+        },
+        "material": "",
+        "price": 700,
+        "compare_price": 0,
+        "images": [
+          "/storefront/assets/al03/sand/4.webp",
+          "/storefront/assets/al03/sand/3.webp",
+          "/storefront/assets/al03/sand/6.webp",
+          "/storefront/assets/al03/sand/1.webp",
+          "/storefront/assets/al03/sand/2.webp",
+          "/storefront/assets/al03/sand/5.webp"
+        ],
+        "size_chart": [
+          {
+            "size": "M",
+            "weight": "40–50 kg"
+          },
+          {
+            "size": "L",
+            "weight": "51–56 kg"
+          },
+          {
+            "size": "XL",
+            "weight": "57–65 kg"
+          },
+          {
+            "size": "2XL",
+            "weight": "65–80 kg"
+          },
+          {
+            "size": "3XL",
+            "weight": "80–95 kg"
+          }
+        ],
+        "tags": [],
+        "active": true,
+        "featured": true,
+        "is_new": false,
+        "sold_base": 0,
+        "sort": 0,
+        "created_at": "2026-12-03T12:54:28.803+00:00",
+        "updated_at": "2026-12-03T13:03:20.757+00:00"
+      },
+      {
+        "id": 35,
+        "slug": "dg01-front-close-lace-bra",
+        "code": "DG01",
+        "pos_product_id": "aa8478c4-1a70-41a3-869c-fc24ff6533ed",
+        "category_id": 1,
+        "name": {
+          "en": "Front-Close Lace Bra",
+          "tl": "Front-Close Lace Bra"
+        },
+        "short_desc": {
+          "en": "Scalloped lace, four front snaps, wide straps and a smooth U-back.",
+          "tl": "Scalloped lace, four front snaps, wide straps and a smooth U-back."
+        },
+        "description": {
+          "en": "Scalloped lace, four front snaps, wide straps and a smooth U-back.",
+          "tl": "Scalloped lace, four front snaps, wide straps and a smooth U-back."
+        },
+        "highlights": {
+          "en": "",
+          "tl": ""
+        },
+        "material": "",
+        "price": 640,
+        "compare_price": 0,
+        "images": [
+          "/storefront/assets/dg01/nude/4.webp",
+          "/storefront/assets/dg01/nude/3.webp",
+          "/storefront/assets/dg01/nude/6.webp",
+          "/storefront/assets/dg01/nude/1.webp",
+          "/storefront/assets/dg01/nude/2.webp",
+          "/storefront/assets/dg01/nude/5.webp"
+        ],
+        "size_chart": [
+          {
+            "size": "M",
+            "weight": "Under 55 kg"
+          },
+          {
+            "size": "L",
+            "weight": "55–60 kg"
+          },
+          {
+            "size": "XL",
+            "weight": "60–70 kg"
+          },
+          {
+            "size": "2XL",
+            "weight": "70–80 kg"
+          },
+          {
+            "size": "3XL",
+            "weight": "80–100 kg"
+          }
+        ],
+        "tags": [],
+        "active": true,
+        "featured": true,
+        "is_new": false,
+        "sold_base": 0,
+        "sort": 0,
+        "created_at": "2026-12-03T12:54:28.803+00:00",
+        "updated_at": "2026-12-03T13:03:21.552+00:00"
+      },
+      {
+        "id": 36,
+        "slug": "dg15-contrast-v-neck-bra",
+        "code": "DG15",
+        "pos_product_id": "a58cb2e7-6c17-4262-9adb-fbd1b4067211",
+        "category_id": 1,
+        "name": {
+          "en": "Contrast V-Neck Bra",
+          "tl": "Contrast V-Neck Bra"
+        },
+        "short_desc": {
+          "en": "A V-neck with contrasting lines that trace the cups and underband.",
+          "tl": "A V-neck with contrasting lines that trace the cups and underband."
+        },
+        "description": {
+          "en": "A V-neck with contrasting lines that trace the cups and underband.",
+          "tl": "A V-neck with contrasting lines that trace the cups and underband."
+        },
+        "highlights": {
+          "en": "",
+          "tl": ""
+        },
+        "material": "",
+        "price": 690,
+        "compare_price": 0,
+        "images": [
+          "/storefront/assets/dg15/gray/4.webp",
+          "/storefront/assets/dg15/gray/3.webp",
+          "/storefront/assets/dg15/gray/6.webp",
+          "/storefront/assets/dg15/gray/1.webp",
+          "/storefront/assets/dg15/gray/2.webp",
+          "/storefront/assets/dg15/gray/5.webp"
+        ],
+        "size_chart": [
+          {
+            "size": "M",
+            "weight": "40–50 kg"
+          },
+          {
+            "size": "L",
+            "weight": "50–60 kg"
+          },
+          {
+            "size": "XL",
+            "weight": "60–70 kg"
+          },
+          {
+            "size": "2XL",
+            "weight": "70–80 kg"
+          }
+        ],
+        "tags": [],
+        "active": true,
+        "featured": true,
+        "is_new": false,
+        "sold_base": 0,
+        "sort": 0,
+        "created_at": "2026-12-03T12:54:28.803+00:00",
+        "updated_at": "2026-12-03T13:03:21.998+00:00"
+      }
+    ],
+    "variants": [
+      {
+        "id": 1,
+        "product_id": 1,
+        "sku": "AL62-BLACK-M",
+        "pos_variation_id": "023763e8-1173-4b2b-abb1-136611f93a42",
+        "color": "BLACK",
+        "size": "M",
+        "stock": 0,
+        "image": "https://content.pancake.vn/2-2611/2026/11/12/f15c76656d5732b05cd58e2eff47b716ad82bf19.webp",
+        "active": false,
+        "sort": 0
+      },
+      {
+        "id": 2,
+        "product_id": 1,
+        "sku": "AL62-BLACK-L",
+        "pos_variation_id": "7c847756-994d-4727-b1fe-8d890a8af43e",
+        "color": "BLACK",
+        "size": "L",
+        "stock": 727,
+        "image": null,
+        "active": true,
+        "sort": 1
+      },
+      {
+        "id": 3,
+        "product_id": 1,
+        "sku": "AL62-BLACK-XL",
+        "pos_variation_id": "4c335d3a-f9ab-43c9-aabe-afe2a4f4434a",
+        "color": "BLACK",
+        "size": "XL",
+        "stock": 484,
+        "image": null,
+        "active": true,
+        "sort": 2
+      },
+      {
+        "id": 4,
+        "product_id": 1,
+        "sku": "AL62-BLACK-2XL",
+        "pos_variation_id": "7ccf8108-d5e1-498a-be62-0b066415571e",
+        "color": "BLACK",
+        "size": "2XL",
+        "stock": 364,
+        "image": null,
+        "active": true,
+        "sort": 3
+      },
+      {
+        "id": 5,
+        "product_id": 1,
+        "sku": "AL62-BLACK-3XL",
+        "pos_variation_id": "2defd291-4429-4140-8e1a-21f2496a5bc5",
+        "color": "BLACK",
+        "size": "3XL",
+        "stock": 434,
+        "image": null,
+        "active": true,
+        "sort": 4
+      },
+      {
+        "id": 6,
+        "product_id": 1,
+        "sku": "AL62-NUDE-M",
+        "pos_variation_id": "e1289172-34a2-4124-a7a3-2171f2fff13f",
+        "color": "NUDE",
+        "size": "M",
+        "stock": 0,
+        "image": null,
+        "active": false,
+        "sort": 5
+      },
+      {
+        "id": 7,
+        "product_id": 1,
+        "sku": "AL62-NUDE-L",
+        "pos_variation_id": "a2d70949-81bc-4e89-976e-ddac0c1ec563",
+        "color": "NUDE",
+        "size": "L",
+        "stock": 756,
+        "image": null,
+        "active": true,
+        "sort": 6
+      },
+      {
+        "id": 8,
+        "product_id": 1,
+        "sku": "AL62-NUDE-XL",
+        "pos_variation_id": "0cff6b0a-c21b-4878-bc1b-ef2a5121d512",
+        "color": "NUDE",
+        "size": "XL",
+        "stock": 668,
+        "image": null,
+        "active": true,
+        "sort": 7
+      },
+      {
+        "id": 9,
+        "product_id": 1,
+        "sku": "AL62-NUDE-2XL",
+        "pos_variation_id": "1cc71746-e6bc-489c-a086-2664c9e6d4e8",
+        "color": "NUDE",
+        "size": "2XL",
+        "stock": 556,
+        "image": null,
+        "active": true,
+        "sort": 8
+      },
+      {
+        "id": 10,
+        "product_id": 1,
+        "sku": "AL62-NUDE-3XL",
+        "pos_variation_id": "e862a103-0e6b-48ca-bdea-7f0d373c7842",
+        "color": "NUDE",
+        "size": "3XL",
+        "stock": 572,
+        "image": null,
+        "active": true,
+        "sort": 9
+      },
+      {
+        "id": 11,
+        "product_id": 1,
+        "sku": "AL62-PURPLE-M",
+        "pos_variation_id": "0dde4243-c080-4f96-9e7a-3775ae1488f4",
+        "color": "PURPLE",
+        "size": "M",
+        "stock": 0,
+        "image": null,
+        "active": false,
+        "sort": 10
+      },
+      {
+        "id": 12,
+        "product_id": 1,
+        "sku": "AL62-PURPLE-L",
+        "pos_variation_id": "51b93a49-6507-4427-8636-5aef8d16bc49",
+        "color": "PURPLE",
+        "size": "L",
+        "stock": 283,
+        "image": null,
+        "active": true,
+        "sort": 11
+      },
+      {
+        "id": 13,
+        "product_id": 1,
+        "sku": "AL62-PURPLE-XL",
+        "pos_variation_id": "e9bcf32e-2a23-4f92-9df1-7049e0d79370",
+        "color": "PURPLE",
+        "size": "XL",
+        "stock": 161,
+        "image": null,
+        "active": true,
+        "sort": 12
+      },
+      {
+        "id": 14,
+        "product_id": 1,
+        "sku": "AL62-PURPLE-2XL",
+        "pos_variation_id": "625cb84c-cca6-4de3-8f07-e2567cbdc6dd",
+        "color": "PURPLE",
+        "size": "2XL",
+        "stock": 201,
+        "image": null,
+        "active": true,
+        "sort": 13
+      },
+      {
+        "id": 15,
+        "product_id": 1,
+        "sku": "AL62-PURPLE-3XL",
+        "pos_variation_id": "f2dc9815-ff89-4df4-b175-9c2c4797acbd",
+        "color": "PURPLE",
+        "size": "3XL",
+        "stock": 308,
+        "image": null,
+        "active": true,
+        "sort": 14
+      },
+      {
+        "id": 16,
+        "product_id": 2,
+        "sku": "AL23-BLACK-L",
+        "pos_variation_id": "2fcff085-d1fb-4a08-802f-c2b9cd38c2dc",
+        "color": "BLACK",
+        "size": "L",
+        "stock": 642,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 0
+      },
+      {
+        "id": 17,
+        "product_id": 2,
+        "sku": "AL23-BLACK-XL",
+        "pos_variation_id": "26379212-695d-4b39-adc4-81305cb89c3a",
+        "color": "BLACK",
+        "size": "XL",
+        "stock": 610,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 1
+      },
+      {
+        "id": 18,
+        "product_id": 2,
+        "sku": "AL23-BLACK-2XL",
+        "pos_variation_id": "aad4f60f-17db-46f2-bf30-47363fed8d47",
+        "color": "BLACK",
+        "size": "2XL",
+        "stock": 244,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 2
+      },
+      {
+        "id": 19,
+        "product_id": 2,
+        "sku": "AL23-BLACK-3XL",
+        "pos_variation_id": "4879e61a-c512-45a1-91d0-08aa9008fa35",
+        "color": "BLACK",
+        "size": "3XL",
+        "stock": 70,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 3
+      },
+      {
+        "id": 20,
+        "product_id": 2,
+        "sku": "AL23-NUDE-L",
+        "pos_variation_id": "4dd93ba4-8dc5-4aa3-851d-ea3f98f99c99",
+        "color": "NUDE",
+        "size": "L",
+        "stock": 591,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 4
+      },
+      {
+        "id": 21,
+        "product_id": 2,
+        "sku": "AL23-NUDE-XL",
+        "pos_variation_id": "74b7d0be-cd22-4634-b392-181d2cd0c1db",
+        "color": "NUDE",
+        "size": "XL",
+        "stock": 578,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 5
+      },
+      {
+        "id": 22,
+        "product_id": 2,
+        "sku": "AL23-NUDE-2XL",
+        "pos_variation_id": "b0525588-d684-4726-b69b-183d11b5a793",
+        "color": "NUDE",
+        "size": "2XL",
+        "stock": 260,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 6
+      },
+      {
+        "id": 23,
+        "product_id": 2,
+        "sku": "AL23-NUDE-3XL",
+        "pos_variation_id": "0405236b-cc21-4d5c-9c49-a267ce4522da",
+        "color": "NUDE",
+        "size": "3XL",
+        "stock": 129,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 7
+      },
+      {
+        "id": 24,
+        "product_id": 2,
+        "sku": "AL23-PINK-L",
+        "pos_variation_id": "d1f854e4-6cef-4500-a52d-ec6f96045bbf",
+        "color": "PURPLE",
+        "size": "L",
+        "stock": 207,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 8
+      },
+      {
+        "id": 25,
+        "product_id": 2,
+        "sku": "AL23-PINK-XL",
+        "pos_variation_id": "9e3a7ad3-37e0-4c4b-8a9e-9dde6f507908",
+        "color": "PURPLE",
+        "size": "XL",
+        "stock": 188,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 9
+      },
+      {
+        "id": 26,
+        "product_id": 2,
+        "sku": "AL23-PINK-2XL",
+        "pos_variation_id": "b820b42b-7fd1-409c-9d4b-2158cb7015fb",
+        "color": "PURPLE",
+        "size": "2XL",
+        "stock": 125,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 10
+      },
+      {
+        "id": 27,
+        "product_id": 2,
+        "sku": "AL23-PINK-3XL",
+        "pos_variation_id": "cfc950d6-39f9-4ba8-ad6b-199635c802f8",
+        "color": "PURPLE",
+        "size": "3XL",
+        "stock": 58,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 11
+      },
+      {
+        "id": 28,
+        "product_id": 2,
+        "sku": "AL23-GREEN-L",
+        "pos_variation_id": "c1916044-1ce0-4922-a377-77b234b8a604",
+        "color": "GREEN",
+        "size": "L",
+        "stock": 195,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 12
+      },
+      {
+        "id": 29,
+        "product_id": 2,
+        "sku": "AL23-GREEN-XL",
+        "pos_variation_id": "be685d5e-12a9-490d-8041-1ef0ec53bf6c",
+        "color": "GREEN",
+        "size": "XL",
+        "stock": 207,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 13
+      },
+      {
+        "id": 30,
+        "product_id": 2,
+        "sku": "AL23-GREEN-2XL",
+        "pos_variation_id": "8c3a5b28-b97a-4b36-88da-779f2c58aaf2",
+        "color": "GREEN",
+        "size": "2XL",
+        "stock": 121,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 14
+      },
+      {
+        "id": 31,
+        "product_id": 2,
+        "sku": "AL23-GREEN-3XL",
+        "pos_variation_id": "0920d1d5-78ae-4a57-bd75-1a90f446ca1c",
+        "color": "GREEN",
+        "size": "3XL",
+        "stock": 62,
+        "image": "https://content.pancake.vn/2-2610/2026/10/22/f3cc736a3869769ed63f330be208d646fc6d30b4.png",
+        "active": true,
+        "sort": 15
+      },
+      {
+        "id": 34,
+        "product_id": 34,
+        "sku": "AL03 BLACK-M",
+        "pos_variation_id": "42635fc4-0fdf-41c3-93a4-b6c3aa4cde4d",
+        "color": "BLACK",
+        "size": "M",
+        "stock": 94,
+        "image": "/storefront/assets/al03/black/4.webp",
+        "active": true,
+        "sort": 0
+      },
+      {
+        "id": 35,
+        "product_id": 34,
+        "sku": "AL03 BLACK-L",
+        "pos_variation_id": "e20d38a2-005a-4340-8d73-ab8e0b5d7293",
+        "color": "BLACK",
+        "size": "L",
+        "stock": 162,
+        "image": "/storefront/assets/al03/black/4.webp",
+        "active": true,
+        "sort": 1
+      },
+      {
+        "id": 36,
+        "product_id": 34,
+        "sku": "AL03 BLACK-XL",
+        "pos_variation_id": "09a2b3da-8ac1-4609-9ddf-b79d86447ae3",
+        "color": "BLACK",
+        "size": "XL",
+        "stock": 0,
+        "image": "/storefront/assets/al03/black/4.webp",
+        "active": true,
+        "sort": 2
+      },
+      {
+        "id": 37,
+        "product_id": 34,
+        "sku": "AL03 BLACK-2XL",
+        "pos_variation_id": "f63b6d1c-6300-47d2-8888-00f82e48cb8d",
+        "color": "BLACK",
+        "size": "2XL",
+        "stock": 0,
+        "image": "/storefront/assets/al03/black/4.webp",
+        "active": true,
+        "sort": 3
+      },
+      {
+        "id": 38,
+        "product_id": 34,
+        "sku": "AL03 BLACK-3XL",
+        "pos_variation_id": "3baedbf8-12dc-488b-894f-72661636549c",
+        "color": "BLACK",
+        "size": "3XL",
+        "stock": 0,
+        "image": "/storefront/assets/al03/black/4.webp",
+        "active": true,
+        "sort": 4
+      },
+      {
+        "id": 39,
+        "product_id": 34,
+        "sku": "AL03 NUDE-M",
+        "pos_variation_id": "b6cba9f6-8e0e-42ae-a551-62fbcfb6e01c",
+        "color": "NUDE",
+        "size": "M",
+        "stock": 0,
+        "image": "/storefront/assets/al03/sand/4.webp",
+        "active": true,
+        "sort": 5
+      },
+      {
+        "id": 40,
+        "product_id": 34,
+        "sku": "AL03 NUDE-L",
+        "pos_variation_id": "bede3fc4-6986-400b-ae1a-f474774d678a",
+        "color": "NUDE",
+        "size": "L",
+        "stock": 151,
+        "image": "/storefront/assets/al03/sand/4.webp",
+        "active": true,
+        "sort": 6
+      },
+      {
+        "id": 41,
+        "product_id": 34,
+        "sku": "AL03 NUDE-XL",
+        "pos_variation_id": "bd31103f-c83b-48ee-a4dc-55c7e9159ed2",
+        "color": "NUDE",
+        "size": "XL",
+        "stock": 0,
+        "image": "/storefront/assets/al03/sand/4.webp",
+        "active": true,
+        "sort": 7
+      },
+      {
+        "id": 42,
+        "product_id": 34,
+        "sku": "AL03 NUDE-2XL",
+        "pos_variation_id": "0a95fbb0-6247-4e7b-8567-6cbe1a9f746e",
+        "color": "NUDE",
+        "size": "2XL",
+        "stock": 0,
+        "image": "/storefront/assets/al03/sand/4.webp",
+        "active": true,
+        "sort": 8
+      },
+      {
+        "id": 43,
+        "product_id": 34,
+        "sku": "AL03 NUDE-3XL",
+        "pos_variation_id": "e6619b43-a56d-4ac7-bd2b-e08264e0b49b",
+        "color": "NUDE",
+        "size": "3XL",
+        "stock": 0,
+        "image": "/storefront/assets/al03/sand/4.webp",
+        "active": true,
+        "sort": 9
+      },
+      {
+        "id": 44,
+        "product_id": 34,
+        "sku": "AL03 BROWN-M",
+        "pos_variation_id": "bd946578-8220-424c-a2b0-86e12fbe94b0",
+        "color": "BROWN",
+        "size": "M",
+        "stock": 198,
+        "image": "/storefront/assets/al03/mocha/4.webp",
+        "active": true,
+        "sort": 10
+      },
+      {
+        "id": 45,
+        "product_id": 34,
+        "sku": "AL03 BROWN-L",
+        "pos_variation_id": "ea0977a5-5c91-4ac3-b8c2-26f1905b0711",
+        "color": "BROWN",
+        "size": "L",
+        "stock": 571,
+        "image": "/storefront/assets/al03/mocha/4.webp",
+        "active": true,
+        "sort": 11
+      },
+      {
+        "id": 46,
+        "product_id": 34,
+        "sku": "AL03 BROWN-XL",
+        "pos_variation_id": "7bd0a36b-e6c7-4d7e-836b-e3ecc798fb23",
+        "color": "BROWN",
+        "size": "XL",
+        "stock": 427,
+        "image": "/storefront/assets/al03/mocha/4.webp",
+        "active": true,
+        "sort": 12
+      },
+      {
+        "id": 47,
+        "product_id": 34,
+        "sku": "AL03 BROWN-2XL",
+        "pos_variation_id": "0d2c3e0c-91cd-4ca1-8dcd-9ba53eb300ae",
+        "color": "BROWN",
+        "size": "2XL",
+        "stock": 0,
+        "image": "/storefront/assets/al03/mocha/4.webp",
+        "active": true,
+        "sort": 13
+      },
+      {
+        "id": 48,
+        "product_id": 34,
+        "sku": "AL03 BROWN-3XL",
+        "pos_variation_id": "bc2eed0e-68db-4bc9-9b69-f58c4ef3c986",
+        "color": "BROWN",
+        "size": "3XL",
+        "stock": 17,
+        "image": "/storefront/assets/al03/mocha/4.webp",
+        "active": true,
+        "sort": 14
+      },
+      {
+        "id": 49,
+        "product_id": 34,
+        "sku": "AL03 WHITE-M",
+        "pos_variation_id": "5c325406-88b0-44b0-bf27-c182586b5a11",
+        "color": "WHITE",
+        "size": "M",
+        "stock": 224,
+        "image": "/storefront/assets/al03/ivory/4.webp",
+        "active": true,
+        "sort": 15
+      },
+      {
+        "id": 50,
+        "product_id": 34,
+        "sku": "AL03 WHITE-L",
+        "pos_variation_id": "d9101cd3-be29-4583-b199-d06edae14620",
+        "color": "WHITE",
+        "size": "L",
+        "stock": 252,
+        "image": "/storefront/assets/al03/ivory/4.webp",
+        "active": true,
+        "sort": 16
+      },
+      {
+        "id": 51,
+        "product_id": 34,
+        "sku": "AL03 WHITE-XL",
+        "pos_variation_id": "e829b47d-a7ae-4bae-ab89-5b679581e50c",
+        "color": "WHITE",
+        "size": "XL",
+        "stock": 14,
+        "image": "/storefront/assets/al03/ivory/4.webp",
+        "active": true,
+        "sort": 17
+      },
+      {
+        "id": 52,
+        "product_id": 34,
+        "sku": "AL03 WHITE-2XL",
+        "pos_variation_id": "085a681b-2624-48e5-baae-dd913b4ce8a7",
+        "color": "WHITE",
+        "size": "2XL",
+        "stock": 1,
+        "image": "/storefront/assets/al03/ivory/4.webp",
+        "active": true,
+        "sort": 18
+      },
+      {
+        "id": 53,
+        "product_id": 34,
+        "sku": "AL03 WHITE-3XL",
+        "pos_variation_id": "b13793cf-d137-4bef-9079-e0b9455ba85c",
+        "color": "WHITE",
+        "size": "3XL",
+        "stock": 167,
+        "image": "/storefront/assets/al03/ivory/4.webp",
+        "active": true,
+        "sort": 19
+      },
+      {
+        "id": 54,
+        "product_id": 35,
+        "sku": "DG01-BLACK-M",
+        "pos_variation_id": "dadd69fb-43a5-4bf1-a9e6-ee9bb69d511c",
+        "color": "BLACK",
+        "size": "M",
+        "stock": 1,
+        "image": "/storefront/assets/dg01/black/4.webp",
+        "active": true,
+        "sort": 0
+      },
+      {
+        "id": 55,
+        "product_id": 35,
+        "sku": "DG01-BLACK-L",
+        "pos_variation_id": "744d8fbd-1fad-41d6-953f-a2d5ee9d7e92",
+        "color": "BLACK",
+        "size": "L",
+        "stock": 5,
+        "image": "/storefront/assets/dg01/black/4.webp",
+        "active": true,
+        "sort": 1
+      },
+      {
+        "id": 56,
+        "product_id": 35,
+        "sku": "DG01-BLACK-XL",
+        "pos_variation_id": "7e64ddf2-b72a-4f5b-b4c6-acf72b4b3f93",
+        "color": "BLACK",
+        "size": "XL",
+        "stock": 0,
+        "image": "/storefront/assets/dg01/black/4.webp",
+        "active": true,
+        "sort": 2
+      },
+      {
+        "id": 57,
+        "product_id": 35,
+        "sku": "DG01-BLACK-2XL",
+        "pos_variation_id": "ba2fe39c-eb68-427d-bc10-10ee001c5217",
+        "color": "BLACK",
+        "size": "2XL",
+        "stock": 34,
+        "image": "/storefront/assets/dg01/black/4.webp",
+        "active": true,
+        "sort": 3
+      },
+      {
+        "id": 58,
+        "product_id": 35,
+        "sku": "DG01-BLACK-3XL",
+        "pos_variation_id": "97e5a5c9-097e-4e5a-93a6-4ae973611de4",
+        "color": "BLACK",
+        "size": "3XL",
+        "stock": 1482,
+        "image": "/storefront/assets/dg01/black/4.webp",
+        "active": true,
+        "sort": 4
+      },
+      {
+        "id": 59,
+        "product_id": 35,
+        "sku": "DG01-NUDE-M",
+        "pos_variation_id": "796f0cab-b414-4663-82ae-7efc251c08bc",
+        "color": "NUDE",
+        "size": "M",
+        "stock": 0,
+        "image": "/storefront/assets/dg01/nude/4.webp",
+        "active": true,
+        "sort": 5
+      },
+      {
+        "id": 60,
+        "product_id": 35,
+        "sku": "DG01-NUDE-L",
+        "pos_variation_id": "c757e749-ec9e-4182-8bf9-cc142ad013e6",
+        "color": "NUDE",
+        "size": "L",
+        "stock": 4,
+        "image": "/storefront/assets/dg01/nude/4.webp",
+        "active": true,
+        "sort": 6
+      },
+      {
+        "id": 61,
+        "product_id": 35,
+        "sku": "DG01-NUDE-XL",
+        "pos_variation_id": "937ec169-29a4-4ebd-ada1-e447e15343f9",
+        "color": "NUDE",
+        "size": "XL",
+        "stock": 0,
+        "image": "/storefront/assets/dg01/nude/4.webp",
+        "active": true,
+        "sort": 7
+      },
+      {
+        "id": 62,
+        "product_id": 35,
+        "sku": "DG01-NUDE-2XL",
+        "pos_variation_id": "ce0e24ca-bf33-406a-ab76-88c267c5e496",
+        "color": "NUDE",
+        "size": "2XL",
+        "stock": 0,
+        "image": "/storefront/assets/dg01/nude/4.webp",
+        "active": true,
+        "sort": 8
+      },
+      {
+        "id": 63,
+        "product_id": 35,
+        "sku": "DG01-NUDE-3XL",
+        "pos_variation_id": "69425dc5-0577-480e-b024-d639c184391f",
+        "color": "NUDE",
+        "size": "3XL",
+        "stock": 894,
+        "image": "/storefront/assets/dg01/nude/4.webp",
+        "active": true,
+        "sort": 9
+      },
+      {
+        "id": 64,
+        "product_id": 35,
+        "sku": "DG01-GREEN-M",
+        "pos_variation_id": "ae66dfc4-6338-4b17-886f-d2a66f0bb5ac",
+        "color": "GREEN",
+        "size": "M",
+        "stock": 74,
+        "image": "/storefront/assets/dg01/sage/4.webp",
+        "active": true,
+        "sort": 10
+      },
+      {
+        "id": 65,
+        "product_id": 35,
+        "sku": "DG01-GREEN-L",
+        "pos_variation_id": "c99ac3c1-8073-4dda-b3ea-09147ab96971",
+        "color": "GREEN",
+        "size": "L",
+        "stock": 1,
+        "image": "/storefront/assets/dg01/sage/4.webp",
+        "active": true,
+        "sort": 11
+      },
+      {
+        "id": 66,
+        "product_id": 35,
+        "sku": "DG01-GREEN-XL",
+        "pos_variation_id": "5e12ab70-4410-490c-a036-261e772067ad",
+        "color": "GREEN",
+        "size": "XL",
+        "stock": 64,
+        "image": "/storefront/assets/dg01/sage/4.webp",
+        "active": true,
+        "sort": 12
+      },
+      {
+        "id": 67,
+        "product_id": 35,
+        "sku": "DG01-GREEN-2XL",
+        "pos_variation_id": "76c7f0eb-d3f8-4567-a6b3-d8790fa93df9",
+        "color": "GREEN",
+        "size": "2XL",
+        "stock": 24,
+        "image": "/storefront/assets/dg01/sage/4.webp",
+        "active": true,
+        "sort": 13
+      },
+      {
+        "id": 68,
+        "product_id": 35,
+        "sku": "DG01-GREEN-3XL",
+        "pos_variation_id": "2a6a6682-1092-4d00-8833-42a9613e179f",
+        "color": "GREEN",
+        "size": "3XL",
+        "stock": 2408,
+        "image": "/storefront/assets/dg01/sage/4.webp",
+        "active": true,
+        "sort": 14
+      },
+      {
+        "id": 69,
+        "product_id": 36,
+        "sku": "DG15-BLACK-M",
+        "pos_variation_id": "fa64aec6-946f-47d5-8bca-6acc9d74f2df",
+        "color": "BLACK",
+        "size": "M",
+        "stock": 55,
+        "image": "/storefront/assets/dg15/black/4.webp",
+        "active": true,
+        "sort": 0
+      },
+      {
+        "id": 70,
+        "product_id": 36,
+        "sku": "DG15-BLACK-L",
+        "pos_variation_id": "d6713b1f-a0c8-4c44-a023-05922ccf0d1b",
+        "color": "BLACK",
+        "size": "L",
+        "stock": 15,
+        "image": "/storefront/assets/dg15/black/4.webp",
+        "active": true,
+        "sort": 1
+      },
+      {
+        "id": 71,
+        "product_id": 36,
+        "sku": "DG15-BLACK-XL",
+        "pos_variation_id": "79cc8cb3-76dc-4266-a4ab-6168afa1da4a",
+        "color": "BLACK",
+        "size": "XL",
+        "stock": 0,
+        "image": "/storefront/assets/dg15/black/4.webp",
+        "active": true,
+        "sort": 2
+      },
+      {
+        "id": 72,
+        "product_id": 36,
+        "sku": "DG15-BLACK-2XL",
+        "pos_variation_id": "23980d1f-30b3-4d01-9d03-a0208a26f4cf",
+        "color": "BLACK",
+        "size": "2XL",
+        "stock": 0,
+        "image": "/storefront/assets/dg15/black/4.webp",
+        "active": true,
+        "sort": 3
+      },
+      {
+        "id": 73,
+        "product_id": 36,
+        "sku": "DG15-NUDE-M",
+        "pos_variation_id": "ca3d7509-b149-45a7-b05e-db3fa15a1bb0",
+        "color": "NUDE",
+        "size": "M",
+        "stock": 89,
+        "image": "/storefront/assets/dg15/cream/4.webp",
+        "active": true,
+        "sort": 4
+      },
+      {
+        "id": 74,
+        "product_id": 36,
+        "sku": "DG15-NUDE-L",
+        "pos_variation_id": "7df8d2e5-bee9-4a1a-84d2-febd5540fb81",
+        "color": "NUDE",
+        "size": "L",
+        "stock": 0,
+        "image": "/storefront/assets/dg15/cream/4.webp",
+        "active": true,
+        "sort": 5
+      },
+      {
+        "id": 75,
+        "product_id": 36,
+        "sku": "DG15-NUDE-XL",
+        "pos_variation_id": "cde3693a-102a-4ef6-a51e-9af0dc1341aa",
+        "color": "NUDE",
+        "size": "XL",
+        "stock": 8,
+        "image": "/storefront/assets/dg15/cream/4.webp",
+        "active": true,
+        "sort": 6
+      },
+      {
+        "id": 76,
+        "product_id": 36,
+        "sku": "DG15-NUDE-2XL",
+        "pos_variation_id": "a472c54a-d77a-465b-8cb0-d7b6a1b6f8d6",
+        "color": "NUDE",
+        "size": "2XL",
+        "stock": 0,
+        "image": "/storefront/assets/dg15/cream/4.webp",
+        "active": true,
+        "sort": 7
+      },
+      {
+        "id": 77,
+        "product_id": 36,
+        "sku": "DG15-BLUE-M",
+        "pos_variation_id": "8190175a-46fa-4bfb-8739-4dcd6db5124c",
+        "color": "BLUE",
+        "size": "M",
+        "stock": 302,
+        "image": "/storefront/assets/dg15/gray/4.webp",
+        "active": true,
+        "sort": 8
+      },
+      {
+        "id": 78,
+        "product_id": 36,
+        "sku": "DG15-BLUE-L",
+        "pos_variation_id": "e58415f4-2d1b-476d-9625-a7c4d5f3a665",
+        "color": "BLUE",
+        "size": "L",
+        "stock": 10,
+        "image": "/storefront/assets/dg15/gray/4.webp",
+        "active": true,
+        "sort": 9
+      },
+      {
+        "id": 79,
+        "product_id": 36,
+        "sku": "DG15-BLUE-XL",
+        "pos_variation_id": "e027e19c-7dda-4a1d-bc1c-9b2c8bab0bf7",
+        "color": "BLUE",
+        "size": "XL",
+        "stock": 0,
+        "image": "/storefront/assets/dg15/gray/4.webp",
+        "active": true,
+        "sort": 10
+      },
+      {
+        "id": 80,
+        "product_id": 36,
+        "sku": "DG15-BLUE-2XL",
+        "pos_variation_id": "5541d6ef-b259-44f0-8dcd-0b6ccb9795a5",
+        "color": "BLUE",
+        "size": "2XL",
+        "stock": 0,
+        "image": "/storefront/assets/dg15/gray/4.webp",
+        "active": true,
+        "sort": 11
+      },
+      {
+        "id": 81,
+        "product_id": 36,
+        "sku": "DG15-GREY-M",
+        "pos_variation_id": "4445ac5c-9c4c-4ab4-b125-60570735b168",
+        "color": "GREY",
+        "size": "M",
+        "stock": 0,
+        "image": "/storefront/assets/dg15/gray/4.webp",
+        "active": true,
+        "sort": 12
+      },
+      {
+        "id": 82,
+        "product_id": 36,
+        "sku": "DG15-GREY-L",
+        "pos_variation_id": "ef7061cb-40fc-4777-9227-3b3233da4145",
+        "color": "GREY",
+        "size": "L",
+        "stock": 0,
+        "image": "/storefront/assets/dg15/gray/4.webp",
+        "active": true,
+        "sort": 13
+      },
+      {
+        "id": 83,
+        "product_id": 36,
+        "sku": "DG15-GREY-XL",
+        "pos_variation_id": "0fe0b5e2-afd0-44d7-833e-c7a27625d94f",
+        "color": "GREY",
+        "size": "XL",
+        "stock": 0,
+        "image": "/storefront/assets/dg15/gray/4.webp",
+        "active": true,
+        "sort": 14
+      },
+      {
+        "id": 84,
+        "product_id": 36,
+        "sku": "DG15-GREY-2XL",
+        "pos_variation_id": "afb8546f-1e93-4d8b-ad46-7f65c5048edc",
+        "color": "GREY",
+        "size": "2XL",
+        "stock": 0,
+        "image": "/storefront/assets/dg15/gray/4.webp",
+        "active": true,
+        "sort": 15
+      }
+    ],
+    "offers": [
+      {
+        "id": 1,
+        "product_id": 1,
+        "qty": 2,
+        "price": 1090,
+        "compare_price": 2180,
+        "free_shipping": true,
+        "label": {
+          "en": "Buy 2",
+          "tl": "Bumili ng 2"
+        },
+        "gift": {
+          "en": "2 FREE premium panties",
+          "tl": "2 LIBRENG premium panty"
+        },
+        "highlight": false,
+        "active": true,
+        "sort": 1
+      },
+      {
+        "id": 2,
+        "product_id": 1,
+        "qty": 3,
+        "price": 1390,
+        "compare_price": 4600,
+        "free_shipping": true,
+        "label": {
+          "en": "Buy 3",
+          "tl": "Bumili ng 3"
+        },
+        "gift": {
+          "en": "3 FREE premium panties",
+          "tl": "3 LIBRENG premium panty"
+        },
+        "highlight": true,
+        "active": true,
+        "sort": 2
+      },
+      {
+        "id": 3,
+        "product_id": 2,
+        "qty": 2,
+        "price": 1290,
+        "compare_price": 2580,
+        "free_shipping": true,
+        "label": {
+          "en": "Buy 2",
+          "tl": "Bumili ng 2"
+        },
+        "gift": {
+          "en": "2 FREE premium panties",
+          "tl": "2 LIBRENG premium panty"
+        },
+        "highlight": false,
+        "active": true,
+        "sort": 0
+      },
+      {
+        "id": 4,
+        "product_id": 2,
+        "qty": 3,
+        "price": 1590,
+        "compare_price": 5300,
+        "free_shipping": true,
+        "label": {
+          "en": "Buy 3",
+          "tl": "Bumili ng 3"
+        },
+        "gift": {
+          "en": "3 FREE panties",
+          "tl": "3 LIBRENG panty"
+        },
+        "highlight": true,
+        "active": true,
+        "sort": 1
+      },
+      {
+        "id": 34,
+        "product_id": 34,
+        "qty": 3,
+        "price": 1090,
+        "compare_price": 0,
+        "free_shipping": true,
+        "label": {
+          "en": "Buy 2, get 1 free",
+          "tl": "Buy 2, get 1 free"
+        },
+        "gift": {
+          "en": "",
+          "tl": ""
+        },
+        "highlight": false,
+        "active": true,
+        "sort": 1
+      },
+      {
+        "id": 35,
+        "product_id": 34,
+        "qty": 5,
+        "price": 1399,
+        "compare_price": 0,
+        "free_shipping": true,
+        "label": {
+          "en": "Buy 3, get 2 free",
+          "tl": "Buy 3, get 2 free"
+        },
+        "gift": {
+          "en": "",
+          "tl": ""
+        },
+        "highlight": true,
+        "active": true,
+        "sort": 2
+      },
+      {
+        "id": 36,
+        "product_id": 35,
+        "qty": 3,
+        "price": 990,
+        "compare_price": 0,
+        "free_shipping": true,
+        "label": {
+          "en": "Buy 2, get 1 free",
+          "tl": "Buy 2, get 1 free"
+        },
+        "gift": {
+          "en": "",
+          "tl": ""
+        },
+        "highlight": false,
+        "active": true,
+        "sort": 1
+      },
+      {
+        "id": 37,
+        "product_id": 35,
+        "qty": 5,
+        "price": 1290,
+        "compare_price": 0,
+        "free_shipping": true,
+        "label": {
+          "en": "Buy 3, get 2 free",
+          "tl": "Buy 3, get 2 free"
+        },
+        "gift": {
+          "en": "",
+          "tl": ""
+        },
+        "highlight": true,
+        "active": true,
+        "sort": 2
+      },
+      {
+        "id": 38,
+        "product_id": 36,
+        "qty": 2,
+        "price": 899,
+        "compare_price": 0,
+        "free_shipping": true,
+        "label": {
+          "en": "Buy 2",
+          "tl": "Buy 2"
+        },
+        "gift": {
+          "en": "2 free panties + 2 collagen masks",
+          "tl": "2 free panties + 2 collagen masks"
+        },
+        "highlight": false,
+        "active": true,
+        "sort": 1
+      },
+      {
+        "id": 39,
+        "product_id": 36,
+        "qty": 3,
+        "price": 1090,
+        "compare_price": 0,
+        "free_shipping": true,
+        "label": {
+          "en": "Buy 3",
+          "tl": "Buy 3"
+        },
+        "gift": {
+          "en": "3 free panties + 3 collagen masks",
+          "tl": "3 free panties + 3 collagen masks"
+        },
+        "highlight": true,
+        "active": true,
+        "sort": 2
+      }
+    ],
+    "coupons": [
+      {
+        "id": 1,
+        "code": "VELURA10",
+        "type": "percent",
+        "value": 10,
+        "min_subtotal": 1000,
+        "max_discount": 200,
+        "usage_limit": 0,
+        "used": 0,
+        "starts_at": null,
+        "ends_at": null,
+        "active": false,
+        "created_at": "2026-12-03T01:49:29.504+00:00"
+      },
+      {
+        "id": 2,
+        "code": "VELURA70",
+        "type": "percent",
+        "value": 70,
+        "min_subtotal": 0,
+        "max_discount": 0,
+        "usage_limit": 0,
+        "used": 0,
+        "starts_at": null,
+        "ends_at": "2026-12-31T08:02:00+00:00",
+        "active": false,
+        "created_at": "2026-12-03T01:49:29.504+00:00"
+      }
+    ],
+    "settings": [
+      {
+        "key": "promo",
+        "value": {
+          "code": "VELURA70",
+          "text": {
+            "en": "Use this code at checkout for an extra discount.",
+            "tl": "Gamitin ang code na ito sa checkout para sa dagdag na discount."
+          },
+          "title": {
+            "en": "A gift for you",
+            "tl": "Regalo para sa'yo"
+          },
+          "enabled": true
+        },
+        "updated_at": "2026-12-03T01:49:29.532+00:00"
+      },
+      {
+        "key": "pixels",
+        "value": {
+          "facebook": "",
+          "tiktok": "",
+          "ga4": ""
+        },
+        "updated_at": "2026-12-04T11:35:48.714Z"
+      },
+      {
+        "key": "pos",
+        "value": {
+          "shopId": "",
+          "productCodes": [
+            "AL62",
+            "AL23",
+            "AL03",
+            "DG01",
+            "DG15"
+          ]
+        },
+        "updated_at": "2026-12-04T11:35:48.714Z"
+      },
+      {
+        "key": "gcashEnabled",
+        "value": false,
+        "updated_at": "2026-12-04T11:35:48.714Z"
+      },
+      {
+        "key": "gcashName",
+        "value": "",
+        "updated_at": "2026-12-04T11:35:48.714Z"
+      },
+      {
+        "key": "gcashNumber",
+        "value": "",
+        "updated_at": "2026-12-04T11:35:48.714Z"
+      },
+      {
+        "key": "bankEnabled",
+        "value": false,
+        "updated_at": "2026-12-04T11:35:48.714Z"
+      },
+      {
+        "key": "bankInfo",
+        "value": "",
+        "updated_at": "2026-12-04T11:35:48.714Z"
+      }
+    ]
+  },
+  "capturedAt": "2026-12-05T07:52:06.159Z"
+}

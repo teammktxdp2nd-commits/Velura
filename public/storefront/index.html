@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop the Velura bra collection in the Philippines. Explore five styles, colours, and bundle offers.">
+  <meta name="theme-color" content="#f8f4ed">
+  <title>VELURA | Intimates Philippines</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/mulish-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/studio-campaign/lookbook.webp" media="(width > 1200px)" imagesrcset="assets/studio-campaign/lookbook-small.webp 1086w, assets/studio-campaign/lookbook.webp 2172w" imagesizes="(max-width: 1920px) 100vw, 1920px">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="storefront.css">
+  <script src="catalog.js" defer></script>
+  <script src="checkout.js" defer></script>
+  <script src="storefront.js" defer></script>
+  <script src="shop.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="announcement" aria-label="Store announcements">
+    <div class="announcement-track">
+      <div class="announcement-group">
+        <a href="#bundles">Free shipping on selected bundles</a>
+        <span aria-hidden="true">◇</span>
+        <span>Cash on delivery</span>
+        <span aria-hidden="true">◇</span>
+      </div>
+      <div class="announcement-group" aria-hidden="true">
+        <a href="#bundles" tabindex="-1">Free shipping on selected bundles</a>
+        <span>◇</span>
+        <span>Cash on delivery</span>
+        <span>◇</span>
+      </div>
+    </div>
+  </div>
+  <header class="header">
+    <div class="shell masthead">
+      <a class="brand" href="#top" aria-label="Velura home">VELURA<span>Intimates</span></a>
+      <nav class="main-nav" aria-label="Shop">
+        <a href="#collection">Shop all</a>
+        <a href="#lace" data-category="Lace">Lace</a>
+        <a href="#everyday" data-category="Everyday">Everyday</a>
+        <a href="#flash-sale">Sale</a>
+        <a href="#bundles">Packs</a>
+        <a href="#journal">Journal</a>
+        <a href="#about-velura">About</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" type="button" data-open="search" aria-label="Search">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.7" cy="10.7" r="6.4"/><path d="m15.3 15.3 4.2 4.2"/></svg>
+        </button>
+        <button class="icon-button bag-icon" type="button" data-open="bag" aria-label="Shopping bag">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l1.3 12H3.7L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <span class="bag-word" aria-hidden="true">Bag</span><span id="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="home">
+      <section class="hero-carousel" id="hero-carousel" aria-labelledby="hero-title" aria-roledescription="carousel">
+        <h1 class="visually-hidden" id="hero-title">Velura bundle offers</h1>
+        <div class="hero-viewport">
+          <div class="hero-track" id="hero-track"></div>
+        </div>
+        <div class="hero-nav" aria-label="Featured offers">
+          <button type="button" data-hero-step="-1" aria-label="Previous featured offer">‹</button>
+          <button type="button" data-hero-step="1" aria-label="Next featured offer">›</button>
+        </div>
+        <button type="button" class="hero-motion" aria-controls="hero-track" aria-pressed="false">Stop automatic slideshow</button>
+        <p class="visually-hidden" id="hero-status" aria-live="polite"></p>
+      </section>
+
+      <section class="merch-block gift-section" id="gifts" aria-labelledby="gifts-heading">
+        <div class="shell">
+          <div class="section-heading merch-heading">
+            <h2 id="gifts-heading">Buy bras, get free panties</h2>
+            <a class="merch-link" href="#bundles">Compare packs</a>
+          </div>
+          <div class="shelf shelf-gifts" id="gift-grid"></div>
+        </div>
+      </section>
+      <section class="merch-block flash-section" id="flash-sale" aria-labelledby="flash-heading">
+        <div class="shell">
+          <div class="section-heading merch-heading">
+            <div><p class="eyebrow">Current promotions</p><h2 id="flash-heading">Flash Sale</h2>
+            <p class="section-note">Up to 70% off selected bra bundles.</p></div>
+            <a class="button primary" href="#bundles">Shop all offers</a>
+          </div>
+          <div class="shelf" id="flash-grid"></div>
+        </div>
+      </section>
+      <section class="merch-block video-section" id="sale-video" aria-labelledby="sale-video-heading">
+        <div class="shell sale-video-grid">
+          <div class="sale-video-media">
+            <div class="sale-video-head">
+              <p class="eyebrow">Velura in motion</p>
+              <div class="sale-video-nav" aria-label="Video carousel">
+                <button type="button" data-video-step="-1" aria-label="Previous video">‹</button>
+                <button type="button" data-video-step="1" aria-label="Next video">›</button>
+              </div>
+            </div>
+            <div class="sale-video-track" tabindex="0" role="region" aria-label="Swipe to see more Velura videos">
+              <figure class="sale-video-slide">
+                <video controls playsinline preload="none" width="432" height="768" poster="assets/velura-video-fit.webp" aria-label="A closer look at the AL62 cups">
+                  <source src="assets/velura-video-fit.mp4" type="video/mp4">
+                  <a href="assets/velura-video-fit.mp4">Open this video</a>
+                </video>
+                <figcaption>A closer look at the cups</figcaption>
+              </figure>
+              <figure class="sale-video-slide">
+                <video controls playsinline preload="none" width="432" height="768" poster="assets/velura-video-padding.webp" aria-label="Getting ready without adjusting removable pads">
+                  <source src="assets/velura-video-padding.mp4" type="video/mp4">
+                  <a href="assets/velura-video-padding.mp4">Open this video</a>
+                </video>
+                <figcaption>Why the padding matters</figcaption>
+              </figure>
+              <figure class="sale-video-slide">
+                <video controls playsinline preload="none" width="432" height="768" poster="assets/velura-video-bundle.webp" aria-label="What's in the Velura AL62 bundle">
+                  <source src="assets/velura-video-bundle.mp4" type="video/mp4">
+                  <a href="assets/velura-video-bundle.mp4">Open this video</a>
+                </video>
+                <figcaption>What’s in the AL62 bundle</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="sale-video-copy">
+            <p class="eyebrow">Floral Lift Bra · AL62</p>
+            <h2 id="sale-video-heading">70% off the AL62 bundle</h2>
+            <p>See the floral cups and wide side panels in motion.</p>
+            <p class="video-offer"><strong>₱1,390</strong><span>3 bras + 3 free panties · Free shipping</span></p>
+            <a class="button primary" href="#product/al62?bundle">Shop the AL62 offer</a>
+          </div>
+        </div>
+      </section>
+      <section id="collection" class="collection shell" aria-labelledby="collection-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow">Find your fit</p><h2 id="collection-heading">Shop the collection</h2></div>
+          <label class="sort-label"><span>Sort by</span><select id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A–Z</option></select></label>
+        </div>
+        <div class="filter-bar">
+          <div class="filters" aria-label="Filter by style">
+            <button type="button" data-category="All" aria-pressed="true">All styles</button>
+            <button type="button" data-category="Lace" aria-pressed="false">Lace</button>
+            <button type="button" data-category="Everyday" aria-pressed="false">Everyday</button>
+          </div>
+          <p id="product-count" aria-live="polite"></p>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+      <section id="bundles" class="merch-block packs-section" aria-labelledby="bundles-heading">
+        <div class="shell">
+          <div class="section-heading merch-heading">
+            <div><p class="eyebrow">Multi-buy offers</p><h2 id="bundles-heading">Savings packs</h2>
+            <p class="section-note">See how many pieces and gifts come with each pack.</p></div>
+            <a class="merch-link" href="#collection">Browse styles</a>
+          </div>
+          <div id="bundle-grid" class="shelf"></div>
+        </div>
+      </section>
+      <section id="featured" class="merch-block featured-section" aria-labelledby="featured-heading">
+        <div class="shell">
+          <div class="section-heading merch-heading">
+            <div><p class="eyebrow">Explore the collection</p><h2 id="featured-heading">Styles in the spotlight</h2></div>
+            <div class="rail-controls" aria-label="Featured styles">
+              <button class="button outline" type="button" data-feature-step="-1">Previous</button>
+              <button class="button outline" type="button" data-feature-step="1">Next</button>
+            </div>
+          </div>
+          <div class="featured-stage"><div id="featured-rail" class="featured-rail" aria-label="Featured Velura bras"></div></div>
+          <p class="visually-hidden" id="featured-status" aria-live="polite"></p>
+        </div>
+      </section>
+      <section id="about-velura" class="merch-block about-section" aria-labelledby="about-heading">
+        <div class="shell about-layout">
+          <div class="about-photo">
+            <img src="assets/al62/sand/3-mobile.webp" alt="Velura Floral Lift Bra in warm beige, shown on a model" width="520" height="694" loading="lazy">
+          </div>
+          <div class="about-copy">
+            <p class="eyebrow">About Velura</p>
+            <h2 id="about-heading">Intimates for the way you dress every day.</h2>
+            <p>Velura is an intimates shop for women in the Philippines. Our collection ranges from lace bras and front-close styles to simple everyday shapes.</p>
+            <p>Compare the photos and size guides to find a style that suits you. With a Velura bundle, you can choose the colour and size of each bra separately.</p>
+            <a class="button outline" href="#collection">Explore the collection</a>
+          </div>
+        </div>
+      </section>
+      <section id="journal" class="merch-block journal-section" aria-labelledby="journal-heading">
+        <div class="shell">
+          <div class="section-heading merch-heading">
+            <div><p class="eyebrow">Fit, fabric and care</p><h2 id="journal-heading">The Velura Journal</h2></div>
+          </div>
+          <div class="journal-grid" id="journal-grid"></div>
+        </div>
+      </section>
+    </div>
+    <section id="detail" aria-label="Product details" class="shell detail" hidden></section>
+  </main>
+  <section class="service-strip" id="service" aria-labelledby="service-heading">
+    <div class="shell">
+      <h2 class="visually-hidden" id="service-heading">Shopping services</h2>
+      <div class="service-grid">
+        <a class="service-card service-delivery" href="#bundles">
+          <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 7h16v15h-16zM18.5 12h5l5 5v5h-10"/><circle cx="8" cy="23" r="3"/><circle cx="24" cy="23" r="3"/></svg>
+          <span><strong>Free shipping</strong><small>Available on selected bundles</small></span>
+        </a>
+        <button class="service-card service-exchanges" type="button" data-open="support">
+          <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 10h22m-20 0 9-5 11 5v13l-11 5-11-5V10l11 5 11-5M16 15v13"/><path d="m11 8 11 5"/></svg>
+          <span><strong>Returns &amp; exchanges</strong><small>Find the terms for your order</small></span>
+        </button>
+        <button class="service-card service-cod" type="button" data-open="support">
+          <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="26" height="18" rx="3"/><circle cx="16" cy="16" r="4"/><path d="M6 17h3m14 0h3"/></svg>
+          <span><strong>Cash on delivery</strong><small>See payment options at checkout</small></span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="shell footer-top-inner">
+        <div><strong>Need help with an order?</strong><p>Track an order or read our delivery and return policies.</p></div>
+        <button class="button" type="button" data-open="support">Order support</button>
+      </div>
+    </div>
+    <div class="shell footer-columns">
+      <div><a class="brand" href="#top" aria-label="Velura home">VELURA<span>Intimates</span></a><p>Philippines · PHP ₱</p></div>
+      <nav aria-label="Shop links"><h2>Shop Velura</h2><a href="#collection">Shop all</a><a href="#flash-sale">Flash Sale</a><a href="#bundles">Savings packs</a></nav>
+      <nav aria-label="Help links"><h2>Customer care</h2><button type="button" class="text-button" data-open="fit">Fit guide</button><button type="button" class="text-button" data-open="support">Delivery, payment &amp; returns</button><a href="#journal">Velura Journal</a><a href="#about-velura">About Velura</a></nav>
+      <div class="footer-connect">
+        <h2>Contact</h2>
+        <ul id="footer-hotlines" class="footer-hotlines">
+          <li><a href="tel:+639270533393">09270533393</a></li>
+          <li><a href="tel:+639950471992">09950471992</a></li>
+        </ul>
+        <a href="https://www.facebook.com/profile.php?id=61596819385606" target="_blank" rel="noopener">Velvet Aura on Facebook</a>
+      </div>
+    </div>
+  </footer>
+  <button type="button" class="floating-support" data-open="support" aria-label="Open shopping help">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4.5 5.5h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-5 3v-3h-.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><path d="M7 10h10m-10 4h7"/></svg>
+    <span>Help</span>
+  </button>
+  <dialog class="drawer" id="search-dialog" aria-labelledby="search-title">
+    <div class="drawer-head"><h2 id="search-title">Search Velura</h2><button type="button" class="close" data-close aria-label="Close search">×</button></div>
+    <label class="search-label" for="search">Search by style, colour, or code</label>
+    <input type="search" id="search" autocomplete="off" placeholder="Try AL62 or lace" autofocus>
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+  <dialog class="drawer" id="bag-dialog" aria-labelledby="bag-title">
+    <div class="drawer-head"><h2 id="bag-title">Your bag</h2><button type="button" class="close" data-close aria-label="Close bag">×</button></div>
+    <div id="bag-contents"></div>
+  </dialog>
+  <dialog class="drawer fit-drawer" id="fit-dialog" aria-labelledby="fit-title">
+    <div class="drawer-head"><h2 id="fit-title">Find your fit</h2><button type="button" class="close" data-close aria-label="Close fit guide">×</button></div>
+    <p>Check the available sizes on the product page. Each style has its own size range.</p>
+    <p>When trying it on, the band should sit level and feel snug. The cups should sit against your body without gaping or spilling over. Adjust the straps so they sit comfortably.</p>
+  </dialog>
+  <dialog class="drawer shop-support" id="support-dialog" aria-labelledby="support-title">
+    <div class="drawer-head"><h2 id="support-title">Order support</h2><button type="button" class="close" data-close aria-label="Close order support">×</button></div>
+    <p>Use the order number from your confirmation to track your order.</p>
+    <ul class="support-links" id="support-links"></ul>
+    <a class="merch-link" href="https://www.facebook.com/profile.php?id=61596819385606" target="_blank" rel="noopener">Contact Velvet Aura about AL62</a>
+  </dialog>
+  <dialog class="journal-dialog" id="article-dialog" aria-labelledby="article-title">
+    <div class="drawer-head"><h2 id="article-title"></h2><button type="button" class="close" data-close aria-label="Close article">×</button></div>
+    <div id="article-body"></div>
+  </dialog>
+  <dialog class="review-photo-dialog" id="feedback-photo-dialog" aria-labelledby="feedback-photo-title">
+    <div class="drawer-head"><h2 id="feedback-photo-title">Velura catalog image</h2><button type="button" class="close" data-close aria-label="Close image">×</button></div>
+    <img id="feedback-full-image" width="885" height="1180" alt="">
+  </dialog>
+  <noscript><p class="shell">Turn on JavaScript to browse the collection, colours, and offers.</p></noscript>
+</body>
+</html>

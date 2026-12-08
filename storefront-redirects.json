@@ -1,0 +1,71 @@
+[
+  {
+    "source": "/",
+    "destination": "/storefront/index.html",
+    "permanent": false
+  },
+  {
+    "source": "/shop",
+    "destination": "/storefront/index.html#lace",
+    "permanent": false,
+    "has": [
+      {
+        "type": "query",
+        "key": "category",
+        "value": "lace"
+      }
+    ]
+  },
+  {
+    "source": "/shop",
+    "destination": "/storefront/index.html#everyday",
+    "permanent": false,
+    "has": [
+      {
+        "type": "query",
+        "key": "category",
+        "value": "everyday"
+      }
+    ]
+  },
+  {
+    "source": "/shop",
+    "destination": "/storefront/index.html#collection",
+    "permanent": false
+  },
+  {
+    "source": "/products/velura-velvet-aura-double-lift-bra",
+    "destination": "/storefront/index.html#product/al62",
+    "permanent": false
+  },
+  {
+    "source": "/products/velura-lift-and-shape-bra",
+    "destination": "/storefront/index.html#product/al23",
+    "permanent": false
+  },
+  {
+    "source": "/products/al03-ribbed-everyday-bra",
+    "destination": "/storefront/index.html#product/al03",
+    "permanent": false
+  },
+  {
+    "source": "/products/dg01-front-close-lace-bra",
+    "destination": "/storefront/index.html#product/dg01",
+    "permanent": false
+  },
+  {
+    "source": "/products/dg15-contrast-v-neck-bra",
+    "destination": "/storefront/index.html#product/dg15",
+    "permanent": false
+  },
+  {
+    "source": "/products/:slug",
+    "destination": "/storefront/index.html#collection",
+    "permanent": false
+  },
+  {
+    "source": "/about",
+    "destination": "/storefront/index.html#about-velura",
+    "permanent": false
+  }
+]

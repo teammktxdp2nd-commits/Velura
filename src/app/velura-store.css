@@ -1,0 +1,133 @@
+/* Velvet Aura storefront campaign */
+.velura-hero {
+  width: min(1480px, calc(100% - 56px)); margin: 16px auto 0;
+  display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  min-height: clamp(558px, 47vw, 700px);
+  overflow: hidden; background: #f4ebe1; border: 1px solid #ebdfd2;
+}
+.velura-hero-copy { padding: clamp(42px, 5vw, 92px); align-self: center; position: relative; z-index: 1; }
+.velura-kicker { display:flex; align-items:center; gap:10px; color:#7c4d43; text-transform:uppercase; letter-spacing:.19em; font-weight:800; font-size:10px; }
+.velura-kicker > span { width:24px; height:1px; background:#ad6e5e; }
+.velura-hero h1, .velura-section-intro h2 { font-family:var(--font-display); font-weight:500; letter-spacing:-.055em; color:#2e2420; }
+.velura-hero h1 { font-size:clamp(58px, 6.2vw, 106px); line-height:.91; margin:20px 0 22px; }
+.velura-hero h1 em, .velura-section-intro h2 em { color:#855247; font-weight:500; }
+.velura-hero-description { max-width:31ch; color:#594a41; line-height:1.75; font-size:clamp(13px,1.1vw,16px); }
+.velura-hero-sale { display:flex; align-items:center; gap:13px; margin-top:28px; color:#884638; }
+.velura-hero-sale strong { font:600 clamp(37px,4.5vw,73px)/.8 var(--font-display); letter-spacing:-.07em; }
+.velura-hero-sale span { border-left:1px solid #c6a594; padding-left:13px; font-size:10px; line-height:1.4; letter-spacing:.11em; font-weight:800; text-transform:uppercase; }
+.velura-hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:14px 20px; margin-top:27px; }
+.velura-button { display:inline-flex; align-items:center; justify-content:center; gap:17px; min-height:46px; padding:0 18px; border-radius:4px; font-size:12px; font-weight:750; transition:background .2s,transform .2s; }
+.velura-button-dark { color:#fffaf5; background:#392726; }
+.velura-button-dark:hover { background:#713b31; transform:translateY(-1px); }
+.velura-text-link { display:inline-flex; align-items:center; gap:7px; width:fit-content; font-weight:780; font-size:12px; text-decoration:underline; text-decoration-color:#baa299; text-underline-offset:5px; transition:color .2s; }
+.velura-text-link:hover { color:#8b4638; }
+.velura-hero-visual { position:relative; isolation:isolate; min-width:0; background:#e7d6c7; overflow:hidden; }
+.velura-hero-frames { position:absolute; inset:0; }
+.velura-hero-frame { object-fit:cover; object-position:center 5%; opacity:0; transition:opacity .46s ease; mix-blend-mode:multiply; }
+.velura-hero-frame.is-current, .velura-mini-frame.is-current { opacity:1; }
+.velura-hero-detail { position:absolute; z-index:2; right:clamp(15px,3.1vw,50px); bottom:clamp(33px,4vw,63px); width:128px; background:rgb(255 251 246 / .95); border:1px solid rgb(255 255 255 / .65); padding:7px; box-shadow:0 16px 38px rgb(63 40 27 / .13); }
+.velura-hero-mini { position:relative; aspect-ratio:1.15; background:#f7eee7; overflow:hidden; }
+.velura-mini-frame { object-fit:contain; opacity:0; transition:opacity .34s ease; mix-blend-mode:multiply; }
+.velura-shades { padding:6px 5px 3px; display:flex; flex-direction:column; align-items:center; }
+.velura-shades p { color:#5c4337; font-size:10px; font-weight:750; }
+.velura-shades [role=group] { display:flex; }
+.velura-shades button { display:grid; place-items:center; width:32px; height:32px; cursor:pointer; border:1px solid transparent; border-radius:50%; }
+.velura-shades button[aria-pressed=true] { border-color:#64483b; }
+.velura-shades button span { display:block; width:18px; height:18px; border-radius:50%; border:1px solid rgb(0 0 0 / .11); }
+.velura-model-caption { position:absolute; z-index:1; right:clamp(15px,3.1vw,50px); bottom:10px; padding:3px 5px; background:rgb(250 242 232 / .86); color:#4d352e; font-size:9px; }
+.velura-trustbar { margin:16px auto 0; border-top:1px solid #e5d9ce; border-bottom:1px solid #e5d9ce; }
+.velura-trustbar > div { max-width:1240px; margin:auto; display:flex; align-items:center; justify-content:space-evenly; flex-wrap:wrap; gap:15px; padding:17px 25px; }
+.velura-trustbar span, .velura-trustbar a { display:inline-flex; align-items:center; gap:8px; color:#66483e; font-size:12px; font-weight:690; }
+.velura-trustbar svg { flex:none; }
+.velura-editorial-wrap { width:min(1300px,calc(100% - 100px)); margin-inline:auto; }
+.velura-offer-section { margin-top:clamp(58px,7vw,104px); scroll-margin-top:100px; }
+.velura-section-intro { display:flex; align-items:end; justify-content:space-between; gap:14px 24px; margin-bottom:23px; }
+.velura-section-intro h2 { font-size:clamp(38px,5vw,72px); line-height:1; margin-top:10px; }
+.velura-section-intro > p { max-width:31ch; margin-bottom:3px; font-size:13px; color:#625044; }
+.velura-offer-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.velura-offer { display:grid; grid-template-columns:minmax(0,1fr) 42%; min-height:230px; background:#eee2d7; overflow:hidden; position:relative; }
+.velura-offer-highlight { background:#452d2b; color:#fff5eb; }
+.velura-offer-copy { position:relative; z-index:1; padding:clamp(19px,2.4vw,37px); align-self:center; }
+.velura-offer h3 { font:600 clamp(28px,3.25vw,51px)/1 var(--font-display); letter-spacing:-.035em; }
+.velura-offer-flag { display:inline-block; font-size:9px; margin-bottom:8px; padding:4px 8px; border:1px solid #ceab9c; border-radius:3px; letter-spacing:.12em; font-weight:700; text-transform:uppercase; }
+.velura-offer-gift { display:flex; align-items:center; gap:6px; margin-top:9px; font-size:12px; line-height:1.45; font-weight:700; }
+.velura-offer-gift svg { flex:none; }
+.velura-offer-price { display:flex; gap:8px; margin-block:15px; align-items:baseline; }
+.velura-offer-price strong { font-size:21px; }
+.velura-offer-price s { font-size:12px; opacity:.78; }
+.velura-offer-highlight a:hover { color:#ffd8bf; }
+.velura-offer-photo { position:relative; overflow:hidden; background:#e6d5c7; }
+.velura-offer-highlight .velura-offer-photo { background:#e3cfc3; }
+.velura-offer-photo img { object-fit:cover; object-position:center; mix-blend-mode:multiply; transition:transform .45s ease; }
+.velura-offer:hover img { transform:scale(1.03); }
+.velura-detail-section { margin-top:clamp(60px,8vw,120px); margin-bottom:clamp(60px,7vw,106px); }
+.velura-detail-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+.velura-detail > div { position:relative; overflow:hidden; background:#ede1d6; aspect-ratio:4/4.3; }
+.velura-detail img { object-fit:cover; object-position:center; mix-blend-mode:multiply; transition:transform .55s ease; }
+.velura-detail:hover img { transform:scale(1.035); }
+.velura-detail h3 { margin:11px 0 3px; font:600 clamp(23px,2.7vw,34px)/1.02 var(--font-display); letter-spacing:-.024em; }
+.velura-detail p { color:#655244; font-size:12px; line-height:1.55; }
+.velura-gallery { position:relative; }
+.velura-gallery-stage { position:relative; aspect-ratio:4/4.7; isolation:isolate; overflow:hidden; background:#eee5db; touch-action:pan-y; }
+.velura-gallery-frame { object-fit:contain; mix-blend-mode:multiply; animation:velura-photo-in .34s ease both; }
+.velura-gallery-tools { position:absolute; inset-inline:12px; inset-block-end:12px; display:flex; align-items:center; justify-content:space-between; gap:7px; }
+.velura-gallery-tools > div {display:flex;gap:6px}
+.velura-gallery-tools button { width:36px;height:36px;display:grid;place-items:center;border:1px solid #e3d3c9;border-radius:50%;background:#fff8f0;cursor:pointer; }
+.velura-gallery-tools button:hover {background:#eadbd0;}
+.velura-gallery-caption { font-size:11px; font-weight:750; color:#513b33; background:#fff8f0; padding:7px 9px; }
+.velura-gallery-thumbs { display:flex; overflow-x:auto; gap:7px; padding:8px 0 4px; }
+.velura-gallery-thumbs button { position:relative; flex:0 0 clamp(55px,8vw,80px); aspect-ratio:1; background:#f0e9e1; overflow:hidden; border:1px solid transparent; cursor:pointer; }
+.velura-gallery-thumbs button[aria-current=true] { border-color:#895143; }
+.velura-gallery-thumbs img { object-fit:cover; mix-blend-mode:multiply; }
+.velura-fit-note { margin-top:16px; display:flex; align-items:start; gap:10px; padding:13px 14px; border-left:2px solid #a46755; background:#f0e4d9; color:#553c33; font-size:12px; line-height:1.6; }
+.velura-fit-note svg {flex:none;margin-top:1px}
+@keyframes velura-photo-in { from { opacity:.27; } to {opacity:1;} }
+@media(max-width:1000px) {
+  .velura-hero { width:calc(100% - 28px); min-height:clamp(460px,55vw,580px); }
+  .velura-hero-copy { padding:34px 26px; }
+  .velura-hero h1 {font-size:clamp(49px,7.4vw,76px);}
+  .velura-editorial-wrap {width:calc(100% - 44px);}
+}
+@media(max-width:650px) {
+  .velura-hero { width:100%; margin-top:0; border-inline:0; display:flex; flex-direction:column; min-height:0; }
+  .velura-hero-visual { order:-1; height:clamp(285px, 84vw, 440px); }
+  .velura-hero-frame { object-position:center 8%; }
+  .velura-hero-detail { width:99px; right:13px; bottom:27px; }
+  .velura-shades button { width:25px; height:25px; }
+  .velura-shades button span {width:14px;height:14px;}
+  .velura-model-caption {font-size:8px;right:13px;bottom:4px;}
+  .velura-hero-copy { width:100%; padding:22px 20px 25px; }
+  .velura-hero h1 { font-size:clamp(42px,12vw,65px); margin:10px 0; }
+  .velura-hero-description {font-size:13px;max-width:44ch;}
+  .velura-hero-sale {margin-top:16px;}
+  .velura-hero-actions {margin-top:17px;gap:12px 13px;}
+  .velura-button {min-height:43px; padding-inline:12px; gap:10px;}
+  .velura-trustbar {margin-top:0;}
+  .velura-trustbar > div {display:grid; grid-template-columns:1fr 1fr; padding:12px 16px; gap:12px 10px;}
+  .velura-trustbar span,.velura-trustbar a {font-size:10px;line-height:1.3;}
+  .velura-editorial-wrap {width:calc(100% - 32px);}
+  .velura-section-intro {align-items:flex-start;flex-direction:column;}
+  .velura-offer-section,.velura-detail-section {margin-top:48px;}
+  .velura-offer-grid {grid-template-columns:1fr;}
+  .velura-offer {min-height:192px;}
+  .velura-detail-grid {grid-template-columns:none;grid-auto-columns:minmax(200px,75%);grid-auto-flow:column;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;}
+  .velura-detail {scroll-snap-align:start;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto;}
+  .velura-hero-frame,.velura-mini-frame,.velura-offer img,.velura-detail img,.velura-button {transition:none;}
+  .velura-gallery-frame {animation:none;}
+}
+
+
+.velura-hero-gifts { display:flex; flex-wrap:wrap; gap:7px 12px; margin-top:17px; }
+.velura-hero-gifts a { display:flex; align-items:center; gap:5px; font-size:10px; line-height:1.45; color:#71463d; font-weight:750; }
+.velura-hero-gifts a:hover { text-decoration:underline; }
+.velura-hero-gifts a + a { padding-left:10px; border-left:1px solid #cfb4a5; }
+.velura-collection-head { background:#efe2d6; border-top:2px solid #c1917c; padding:clamp(24px,5.5vw,74px) clamp(20px,5vw,64px); }
+.velura-collection-head h1 { font-size:clamp(43px,7vw,85px); line-height:.95; }
+@media(max-width:650px) {
+  .velura-hero-gifts { margin-top:12px; gap:6px 9px; }
+  .velura-hero-actions { margin-top:14px; }
+  .velura-hero-gifts a + a { padding-left:8px; }
+}

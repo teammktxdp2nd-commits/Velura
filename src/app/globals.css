@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* Velura design tokens: warm neutral beige palette */
+@theme {
+  --color-cream: #faf7f2;
+  --color-sand: #f2ebe1;
+  --color-linen: #e8ddcf;
+  --color-line: #e6dcd0;
+  --color-taupe: #b49c85;
+  --color-mocha: #8a7262;
+  --color-cocoa: #5e4b40;
+  --color-espresso: #2e2521;
+  --color-sale: #a9533f;
+  --color-sage: #5f7d5a;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --radius-card: 14px;
+  --shadow-soft: 0 1px 2px rgb(46 37 33 / 0.04), 0 8px 24px rgb(46 37 33 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(46 37 33 / 0.05), 0 16px 40px rgb(46 37 33 / 0.10);
+
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-slide-in-right: slide-in-right 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-slide-in-left: slide-in-left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-slide-up: slide-up 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes slide-up {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-linen);
+}
+
+@utility container-v {
+  @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-espresso text-cream hover:bg-cocoa;
+}
+@utility btn-accent {
+  @apply btn bg-taupe text-white hover:bg-mocha;
+}
+@utility btn-outline {
+  @apply btn border border-espresso/80 text-espresso hover:bg-espresso hover:text-cream;
+}
+@utility btn-ghost {
+  @apply btn text-espresso hover:bg-sand;
+}
+@utility input {
+  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-espresso outline-none transition placeholder:text-mocha/60 focus:border-taupe focus:ring-4 focus:ring-taupe/15;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-cocoa;
+}
+@utility eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-mocha;
+}
+@utility h-display {
+  @apply font-display font-medium tracking-tight text-espresso;
+}
+@utility card {
+  @apply rounded-[var(--radius-card)] border border-line bg-white;
+}
+@utility chip {
+  @apply inline-flex items-center rounded-full border border-line bg-white px-3.5 py-1.5 text-sm text-cocoa transition hover:border-taupe;
+}
+@utility chip-active {
+  @apply border-espresso bg-espresso text-cream hover:border-espresso;
+}
+
+/* Hide scrollbar on horizontal carousels */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.prose-v p { margin-bottom: 0.9em; line-height: 1.75; }
+.prose-v p:last-child { margin-bottom: 0; }
