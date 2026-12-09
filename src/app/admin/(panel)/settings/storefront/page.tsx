@@ -6,7 +6,7 @@ import { getSettings } from "@/lib/settings";
 import { STOREFRONT_CODES } from "@/lib/storefront-banner";
 import { StorefrontBannerEditor } from "./StorefrontBannerEditor";
 
-export const metadata = { title: "Banner trang bán hàng" };
+export const metadata = { title: "Giao diện trang bán hàng" };
 
 export default async function StorefrontSettingsPage() {
   await requireUser("settings");
@@ -18,8 +18,8 @@ export default async function StorefrontSettingsPage() {
   ]);
   return (
     <div className="mx-auto max-w-4xl">
-      <PageHeader title="Banner trang bán hàng" description="Chỉnh slide mở đầu của trang Velura Intimates." />
-      <StorefrontBannerEditor initial={settings.storefrontBanner} products={products} />
+      <PageHeader title="Giao diện trang bán hàng" description="Chỉnh banner, ảnh sản phẩm và video hiển thị trên trang chủ Velura." />
+      <StorefrontBannerEditor initial={settings.storefrontAppearance} legacyBanner={settings.storefrontBanner} products={products} />
     </div>
   );
 }

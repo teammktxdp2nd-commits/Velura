@@ -1,0 +1,50 @@
+[
+  {
+    "id": "floral-cups",
+    "src": "/storefront/assets/motion-v5/floral-cups.mp4",
+    "poster": "/storefront/assets/motion-v5/floral-cups.webp",
+    "caption": "A closer look at the floral cups",
+    "start": 0,
+    "end": null
+  },
+  {
+    "id": "inner-cups",
+    "src": "/storefront/assets/motion-v5/inner-cups.mp4",
+    "poster": "/storefront/assets/motion-v5/inner-cups.webp",
+    "caption": "Inside the molded cups",
+    "start": 0,
+    "end": null
+  },
+  {
+    "id": "back-band",
+    "src": "/storefront/assets/motion-v5/back-band.mp4",
+    "poster": "/storefront/assets/motion-v5/back-band.webp",
+    "caption": "The wide band and back closure",
+    "start": 0,
+    "end": null
+  },
+  {
+    "id": "black-lace",
+    "src": "/storefront/assets/motion-v5/black-lace.mp4",
+    "poster": "/storefront/assets/motion-v5/black-lace.webp",
+    "caption": "Black floral lace up close",
+    "start": 0,
+    "end": null
+  },
+  {
+    "id": "lavender-lace",
+    "src": "/storefront/assets/motion-v5/lavender-lace.mp4",
+    "poster": "/storefront/assets/motion-v5/lavender-lace.webp",
+    "caption": "Floral lace in soft lavender",
+    "start": 0,
+    "end": null
+  },
+  {
+    "id": "side-fit",
+    "src": "/storefront/assets/motion-v5/side-fit.mp4?v=2",
+    "poster": "/storefront/assets/motion-v5/side-fit.webp?v=2",
+    "caption": "The side profile when worn",
+    "start": 0,
+    "end": null
+  }
+]

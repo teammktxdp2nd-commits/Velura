@@ -188,32 +188,55 @@ function renderProducts() {
   }
 }
 
-function heroCampaign(totalSlides) {
+function heroCampaign(totalSlides, campaign) {
   const biggestDiscount = Math.max(0, ...catalog.map((product) => {
     const { price, comparePrice } = product.offers.at(-1);
     return comparePrice > price ? Math.round(100 * (comparePrice - price) / comparePrice) : 0;
   }));
+  const mobile = htmlText(campaign.mobileImage || campaign.image || "");
+  const desktop = htmlText(campaign.image || "assets/studio-campaign/lookbook.webp");
   return `<article class="hero-campaign" role="group" aria-roledescription="slide" aria-label="1 of ${totalSlides}">
-    <div class="hero-campaign-art">
+    <div class="hero-campaign-art${mobile ? " hero-campaign-custom" : ""}">
       <picture class="hero-campaign-wide">
-        <source media="(width > 1200px)"
+        ${mobile ? `<source media="(max-width: 1200px)" srcset="${mobile}">` : ""}
+        ${campaign.image ? "" : `<source media="(width > 1200px)"
           srcset="assets/studio-campaign/lookbook-small.webp 1086w, assets/studio-campaign/lookbook.webp 2172w"
-          sizes="(max-width: 1920px) 100vw, 1920px">
-        <img class="hero-campaign-photo" width="2172" height="724" fetchpriority="high"
+          sizes="(max-width: 1920px) 100vw, 1920px">`}
+        <img class="hero-campaign-photo" src="${desktop}" width="2172" height="724" fetchpriority="high"
           alt="Five Velura studio looks in beige lace, deep teal, ribbed beige, peach lace and slate grey.">
       </picture>
       <div class="hero-campaign-mosaic" role="img" aria-label="Five Velura studio looks in beige lace, deep teal, ribbed beige, peach lace and slate grey.">
-        <span></span><span></span><span></span><span></span><span></span>
+        ${["al62-front", "al23-editorial", "al03-editorial", "dg01-editorial", "dg15-editorial"].map((look) =>
+          `<img src="assets/studio-campaign/${look}-small.webp" loading="lazy" alt="">`).join("")}
       </div>
       <div class="hero-campaign-copy">
-        <p class="hero-campaign-brand">Velura</p>
-        <h2 class="hero-campaign-sale">${biggestDiscount
+        <p class="hero-campaign-brand">${htmlText(campaign.brand || "Velura")}</p>
+        <h2 class="hero-campaign-sale">${campaign.title ? htmlText(campaign.title) : biggestDiscount
           ? `<span>Up to</span> <strong>${biggestDiscount}%</strong> <span>off</span>`
           : "Bundle offers"}</h2>
-        <a class="button hero-campaign-cta" href="#collection">Shop now</a>
+        <a class="button hero-campaign-cta" href="${htmlText(campaign.buttonLink || "#collection")}">${htmlText(campaign.buttonText || "Shop now")}</a>
       </div>
     </div>
   </article>`;
+}
+
+function heroColourPalette(product, customImage) {
+  if (customImage) {
+    return `<div class="hero-colours hero-colours-custom">
+      <img src="${htmlText(customImage)}" loading="lazy" alt="${htmlText(product.name + " colours")}">
+    </div>`;
+  }
+  return `<div class="hero-colours">
+    <p class="hero-colours-title">Colours</p>
+    <ul class="hero-colour-list" style="--colours: ${product.colors.length}">
+      ${product.colors.map((colour) => `<li>
+        <a class="hero-colour" href="${detailsUrl(product, colour)}" aria-label="${htmlText(product.name + " in " + colour[1])}" style="--shade: ${colour[2]}">
+          <span class="hero-colour-photo"><img src="${photo(product, colour, "card")}" loading="lazy" alt=""></span>
+          <span class="hero-colour-name">${htmlText(colour[1])}</span>
+        </a>
+      </li>`).join("")}
+    </ul>
+  </div>`;
 }
 
 function setupHero() {
@@ -222,23 +245,33 @@ function setupHero() {
   const track = carousel.querySelector(".hero-track");
   const autoplay = carousel.querySelector(".hero-motion");
   const status = carousel.querySelector("#hero-status");
+  const pagination = carousel.querySelector(".hero-pagination");
   let current = 0;
-  let playing = !reducedMotion.matches;
+  const timing = storefrontAppearance?.timing;
+  const campaign = storefrontAppearance?.campaign ?? {};
+  const images = storefrontAppearance?.images;
+  let playing = (timing?.autoplay ?? true) && !reducedMotion.matches;
+  let firstVisit = true;
+  let initialArtReady = false;
   let visible = false;
   let timer;
   let touchStart;
   let blockClickUntil = 0;
   const totalSlides = catalog.length + 1;
 
-  track.innerHTML = heroCampaign(totalSlides) + catalog.map((product, index) => {
+  track.innerHTML = heroCampaign(totalSlides, campaign) + catalog.map((product, index) => {
     const offer = product.offers.at(-1);
     const color = product.colors[0];
     const studio = "assets/studio-campaign/" + product.id;
-    const banner = storefrontBanner?.productCode === product.code ? storefrontBanner : null;
+    const banner = storefrontAppearance?.slides?.[product.code]
+      ?? (storefrontBanner?.productCode === product.code ? storefrontBanner : null);
     const title = banner?.title || product.name;
     const main = banner?.mainImage || studio + "-editorial.webp";
-    const alternate = banner?.alternateImage || studio + "-alternate.webp";
-    const detailPhoto = banner?.detailImage || photo(product, color, "5-mobile");
+    const frontPhoto = banner?.detailImage || photo(product, color, "1-mobile");
+    const hasStudioBack = product.id === "al62";
+    const backPhoto = banner?.backImage || (hasStudioBack ? studio + "-back-flat.webp?v=2" : photo(product, color, "6-mobile"));
+    const frontViewClass = banner?.detailImage ? "hero-angle-upload" : "hero-angle-packshot";
+    const backViewClass = banner?.backImage ? "hero-angle-upload" : hasStudioBack ? "" : "hero-angle-model-back";
 
     return `<article class="hero" data-product="${product.id}" role="group" aria-roledescription="slide" aria-label="${index + 2} of ${totalSlides}">
       <div class="hero-copy">
@@ -255,38 +288,63 @@ function setupHero() {
             sizes="(max-width: 540px) 75vw, 38vw" width="820" height="1025" loading="lazy"
             alt="Model wearing the ${product.name} in ${color[1]}" data-photo-fallback="${studio}-front.webp">
         </div>
-        <div class="hero-insets" aria-hidden="true">
-          <img class="hero-studio-angle" src="${htmlText(alternate)}" width="600" height="750" loading="lazy" alt="" data-photo-fallback="${studio}-angle.webp">
-          <img src="${htmlText(detailPhoto)}" width="520" height="694" loading="lazy" alt="">
+        <div class="hero-insets${images?.productFirst === false ? " hero-insets-colours-first" : ""}${images?.fit === "cover" ? " hero-insets-cover" : ""}">
+          <div class="hero-angles" role="group" aria-label="Front and back product views">
+            <figure class="hero-angle ${frontViewClass}">
+              <div class="hero-angle-media"><img src="${htmlText(frontPhoto)}" loading="lazy" alt="${htmlText("Front view of " + title)}"></div>
+              <figcaption>Front</figcaption>
+            </figure>
+            <figure class="hero-angle ${backViewClass}">
+              <div class="hero-angle-media"><img src="${htmlText(backPhoto)}" loading="lazy" alt="${htmlText("Back view of " + title)}"></div>
+              <figcaption>Back</figcaption>
+            </figure>
+          </div>
+          ${heroColourPalette(product, banner?.colourPaletteImage)}
         </div>
       </div>
     </article>`;
   }).join("");
   const slides = [...track.children];
+  const dots = slides.map((slide, index) => {
+    const dot = document.createElement("button");
+    const label = catalog[index - 1]?.name ?? "Velura Studio Edit";
+    dot.type = "button";
+    dot.className = "hero-dot";
+    dot.setAttribute("aria-label", "Show " + label + ", " + slide.getAttribute("aria-label"));
+    dot.setAttribute("aria-controls", "hero-track");
+    dot.addEventListener("click", () => activate(index, true));
+    return dot;
+  });
+  pagination.replaceChildren(...dots);
+
   function schedule() {
     clearTimeout(timer);
     const interacting = carousel.contains(document.activeElement)
       || (finePointer.matches && viewport.matches(":hover"));
-    if (playing && visible && !document.hidden && !interacting) {
-      timer = setTimeout(() => activate(current + 1), 5000);
+    if (playing && initialArtReady && visible && !document.hidden && !interacting) {
+      const seconds = firstVisit ? timing?.firstSeconds ?? 2 : timing?.intervalSeconds ?? 2;
+      timer = setTimeout(() => activate(current + 1), seconds * 1000);
     }
   }
 
-  function activate(index, announce = false) {
+  function activate(index, announce = false, initial = false) {
+    if (!initial) firstVisit = false;
     const next = (index + totalSlides) % totalSlides;
     const wraps = Math.abs(current - next) > 1;
-    track.classList.toggle("hero-jump", wraps);
+    track.classList.toggle("hero-jump", wraps || initial);
     current = next;
     carousel.classList.toggle("hero-showing-campaign", current === 0);
     track.style.setProperty("--current-slide", current);
     slides.forEach((slide, position) => {
       slide.inert = position !== current;
       slide.setAttribute("aria-hidden", position !== current);
+      if (position === current) dots[position].setAttribute("aria-current", "true");
+      else dots[position].removeAttribute("aria-current");
     });
     for (const offset of [-1, 0, 1]) {
       slides[(current + offset + slides.length) % slides.length].querySelectorAll("img").forEach((image) => { image.loading = "eager"; });
     }
-    if (wraps && !reducedMotion.matches) {
+    if (wraps && !initial && !reducedMotion.matches) {
       track.animate([{ opacity: 0.38 }, { opacity: 1 }], { duration: 340, easing: "ease-out" });
     }
     if (announce) {
@@ -302,13 +360,11 @@ function setupHero() {
     schedule();
   }
 
-  for (const button of carousel.querySelectorAll("[data-hero-step]")) {
-    button.addEventListener("click", () => activate(current + Number(button.dataset.heroStep), true));
-  }
   carousel.addEventListener("keydown", (event) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     activate(current + (event.key === "ArrowRight" ? 1 : -1), true);
+    if (pagination.contains(event.target)) dots[current].focus();
   });
   autoplay.addEventListener("click", () => {
     playing = !playing;
@@ -345,9 +401,18 @@ function setupHero() {
     if (performance.now() < blockClickUntil) event.preventDefault();
   }, true);
 
-  const featured = catalog.findIndex((product) => product.code === (storefrontBanner?.productCode || "AL62"));
-  activate(featured >= 0 ? featured + 1 : 0);
+  const featured = catalog.findIndex((product) => product.code === timing?.firstSlide);
+  activate(featured < 0 ? 0 : featured + 1, false, true);
   syncAutoplay();
+
+  const initialImages = [...slides[current].querySelectorAll("img")].filter((image) => image.getClientRects().length);
+  Promise.race([
+    Promise.allSettled(initialImages.map((image) => image.decode())),
+    new Promise((resolve) => setTimeout(resolve, 4000)),
+  ]).then(() => requestAnimationFrame(() => {
+    initialArtReady = true;
+    schedule();
+  }));
 }
 
 function setupGalleryRotation(gallery, step) {

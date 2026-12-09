@@ -94,9 +94,8 @@ h1, h2, h3, p { margin: 0; }
 .hero-visual { position: relative; isolation: isolate; overflow: hidden; background: var(--hero-photo); }
 .hero-photo { position: absolute; inset: 0; }
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
-.hero-nav { position: absolute; inset-inline-end: 15px; bottom: 14px; display: flex; gap: 6px; }
-.hero-nav button, .sale-video-nav button { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--plum-dark); font: 500 1.65rem/1 var(--body); }
-.hero-nav button:hover, .sale-video-nav button:hover:not(:disabled) { background: var(--blush); }
+.sale-video-nav button { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--plum-dark); font: 500 1.65rem/1 var(--body); }
+.sale-video-nav button:hover:not(:disabled) { background: var(--blush); }
 .hero-motion { position: absolute; top: 9px; right: 9px; z-index: 1; background: var(--paper); color: var(--plum); border: 1px solid var(--line); padding: 8px; }
 .hero-motion:not(:focus-visible) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .collection { padding-block: 56px 74px; scroll-margin-top: 16px; }
@@ -227,7 +226,6 @@ select { appearance: none; border: 1px solid var(--line); color: var(--ink); pad
   .hero .button { margin-top: 12px; }
   .hero-visual { order: -1; min-height: clamp(170px, 49vw, 240px); }
   .hero-photo img { object-position: center 36%; }
-  .hero-nav { inset-inline-end: 9px; top: 9px; bottom: auto; }
   .hero-motion { top: 56px; }
   .collection { padding-block: 33px 45px; }
   .collection .section-heading { display: contents; }

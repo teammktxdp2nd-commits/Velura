@@ -9,12 +9,12 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/mulish-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/studio-campaign/lookbook.webp" media="(width > 1200px)" imagesrcset="assets/studio-campaign/lookbook-small.webp 1086w, assets/studio-campaign/lookbook.webp 2172w" imagesizes="(max-width: 1920px) 100vw, 1920px">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="storefront.css">
+  <link rel="stylesheet" href="styles.css?v=5-dots-4">
+  <link rel="stylesheet" href="storefront.css?v=5-dots-4">
   <script src="catalog.js" defer></script>
-  <script src="checkout.js" defer></script>
-  <script src="storefront.js" defer></script>
-  <script src="shop.js" defer></script>
+  <script src="checkout.js?v=5-motion-2" defer></script>
+  <script src="storefront.js?v=5-motion-2" defer></script>
+  <script src="shop.js?v=5-dots-4" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -64,10 +64,7 @@
         <div class="hero-viewport">
           <div class="hero-track" id="hero-track"></div>
         </div>
-        <div class="hero-nav" aria-label="Featured offers">
-          <button type="button" data-hero-step="-1" aria-label="Previous featured offer">‹</button>
-          <button type="button" data-hero-step="1" aria-label="Next featured offer">›</button>
-        </div>
+        <div class="hero-pagination" role="group" aria-label="Choose a featured slide"></div>
         <button type="button" class="hero-motion" aria-controls="hero-track" aria-pressed="false">Stop automatic slideshow</button>
         <p class="visually-hidden" id="hero-status" aria-live="polite"></p>
       </section>
@@ -103,32 +100,53 @@
             </div>
             <div class="sale-video-track" tabindex="0" role="region" aria-label="Swipe to see more Velura videos">
               <figure class="sale-video-slide">
-                <video controls playsinline preload="none" width="432" height="768" poster="assets/velura-video-fit.webp" aria-label="A closer look at the AL62 cups">
-                  <source src="assets/velura-video-fit.mp4" type="video/mp4">
-                  <a href="assets/velura-video-fit.mp4">Open this video</a>
+                <video controls playsinline preload="none" width="432" height="768" poster="/storefront/assets/motion-v5/floral-cups.webp" aria-label="A closer look at the floral cups">
+                  <source src="/storefront/assets/motion-v5/floral-cups.mp4" type="video/mp4">
+                  <a href="/storefront/assets/motion-v5/floral-cups.mp4">Open this video</a>
                 </video>
-                <figcaption>A closer look at the cups</figcaption>
+                <figcaption>A closer look at the floral cups</figcaption>
               </figure>
               <figure class="sale-video-slide">
-                <video controls playsinline preload="none" width="432" height="768" poster="assets/velura-video-padding.webp" aria-label="Getting ready without adjusting removable pads">
-                  <source src="assets/velura-video-padding.mp4" type="video/mp4">
-                  <a href="assets/velura-video-padding.mp4">Open this video</a>
+                <video controls playsinline preload="none" width="432" height="768" poster="/storefront/assets/motion-v5/inner-cups.webp" aria-label="Inside the molded cups">
+                  <source src="/storefront/assets/motion-v5/inner-cups.mp4" type="video/mp4">
+                  <a href="/storefront/assets/motion-v5/inner-cups.mp4">Open this video</a>
                 </video>
-                <figcaption>Why the padding matters</figcaption>
+                <figcaption>Inside the molded cups</figcaption>
               </figure>
               <figure class="sale-video-slide">
-                <video controls playsinline preload="none" width="432" height="768" poster="assets/velura-video-bundle.webp" aria-label="What's in the Velura AL62 bundle">
-                  <source src="assets/velura-video-bundle.mp4" type="video/mp4">
-                  <a href="assets/velura-video-bundle.mp4">Open this video</a>
+                <video controls playsinline preload="none" width="432" height="768" poster="/storefront/assets/motion-v5/back-band.webp" aria-label="The wide band and back closure">
+                  <source src="/storefront/assets/motion-v5/back-band.mp4" type="video/mp4">
+                  <a href="/storefront/assets/motion-v5/back-band.mp4">Open this video</a>
                 </video>
-                <figcaption>What’s in the AL62 bundle</figcaption>
+                <figcaption>The wide band and back closure</figcaption>
+              </figure>
+              <figure class="sale-video-slide">
+                <video controls playsinline preload="none" width="432" height="768" poster="/storefront/assets/motion-v5/black-lace.webp" aria-label="Black floral lace up close">
+                  <source src="/storefront/assets/motion-v5/black-lace.mp4" type="video/mp4">
+                  <a href="/storefront/assets/motion-v5/black-lace.mp4">Open this video</a>
+                </video>
+                <figcaption>Black floral lace up close</figcaption>
+              </figure>
+              <figure class="sale-video-slide">
+                <video controls playsinline preload="none" width="432" height="768" poster="/storefront/assets/motion-v5/lavender-lace.webp" aria-label="Floral lace in soft lavender">
+                  <source src="/storefront/assets/motion-v5/lavender-lace.mp4" type="video/mp4">
+                  <a href="/storefront/assets/motion-v5/lavender-lace.mp4">Open this video</a>
+                </video>
+                <figcaption>Floral lace in soft lavender</figcaption>
+              </figure>
+              <figure class="sale-video-slide">
+                <video controls playsinline preload="none" width="432" height="768" poster="/storefront/assets/motion-v5/side-fit.webp?v=2" aria-label="The side profile when worn">
+                  <source src="/storefront/assets/motion-v5/side-fit.mp4?v=2" type="video/mp4">
+                  <a href="/storefront/assets/motion-v5/side-fit.mp4?v=2">Open this video</a>
+                </video>
+                <figcaption>The side profile when worn</figcaption>
               </figure>
             </div>
           </div>
           <div class="sale-video-copy">
             <p class="eyebrow">Floral Lift Bra · AL62</p>
             <h2 id="sale-video-heading">70% off the AL62 bundle</h2>
-            <p>See the floral cups and wide side panels in motion.</p>
+            <p class="sale-video-description">See the floral cups and wide side panels in motion.</p>
             <p class="video-offer"><strong>₱1,390</strong><span>3 bras + 3 free panties · Free shipping</span></p>
             <a class="button primary" href="#product/al62?bundle">Shop the AL62 offer</a>
           </div>

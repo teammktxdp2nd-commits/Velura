@@ -24,7 +24,7 @@ export default async function SettingsPage() {
           <h2 className="font-semibold">Banner trang bán hàng</h2>
           <p className="text-sm text-mocha">Ảnh, tiêu đề và ưu đãi trên trang Velura Intimates.</p>
         </div>
-        <a className="btn-outline" href="/admin/settings/storefront">Chỉnh banner</a>
+        <a className="btn-outline" href="/admin/settings/storefront">Chỉnh giao diện trang bán hàng</a>
       </div>
       <SettingsEditor initial={settings} promoLive={!!(await getLiveCoupon(settings.promo.code))} />
     </div>

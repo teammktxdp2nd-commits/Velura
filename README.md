@@ -11,6 +11,22 @@ Từ thư mục chứa `app`, chạy `bash ./MO_VELURA_MAC.command`. Xem `HUONG_
 
 > Khi chạy trên máy, dữ liệu nằm trong thư mục `.data/`. Chỉ một chương trình được mở cơ sở dữ liệu cùng lúc: tắt `npm run dev` trước khi chạy `npm run db:seed` hoặc `npm run db:migrate`.
 
+## Cập nhật giao diện trên máy đang phục vụ tên miền
+
+Chạy trong thư mục Velura đang dùng có `package.json` và thư mục `.git`.
+
+1. Dừng tiến trình Velura trên máy chủ. Sao lưu `.env.local`, `.data/` và `public/uploads/` hiện có. Nếu cửa hàng dùng PostgreSQL riêng, tiếp tục dùng cấu hình kết nối của cửa hàng.
+2. Kéo mã từ đúng kho GitHub:
+
+   ```bash
+   git pull --ff-only origin main
+   ```
+
+3. Chạy `npm run build -- --webpack` rồi khởi động Velura bằng lệnh hiện tại, trên cổng đang nối với Cloudflare Tunnel. Với gói Mac, chạy `bash ./MO_VELURA_MAC.command` từ thư mục cha sau khi build xong.
+4. Mở tên miền để kiểm tra banner và video. Trong admin, mở **Cài đặt → Chỉnh giao diện trang bán hàng** và kiểm tra các đơn đã có.
+
+Bản cập nhật giao diện này dùng dữ liệu và cấu hình đang có. Các lệnh khởi tạo dữ liệu dành cho lần cài mới.
+
 ## File bí mật `.env.local` (không bao giờ đưa lên GitHub)
 
 | Biến | Ý nghĩa |

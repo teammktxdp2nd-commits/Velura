@@ -64,6 +64,7 @@ function storefrontOffers(product, live) {
 }
 
 let storefrontBanner;
+let storefrontAppearance;
 
 async function loadCheckoutCatalog() {
   try {
@@ -72,6 +73,7 @@ async function loadCheckoutCatalog() {
     const payload = await response.json();
     for (const product of payload.products) liveCatalog.set(product.code, product);
     storefrontBanner = payload.banner;
+    storefrontAppearance = payload.appearance;
     renderStoreHotlines(payload.hotlines);
     for (const product of catalog) {
       const live = liveCatalog.get(product.code);

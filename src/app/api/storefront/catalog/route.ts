@@ -7,7 +7,7 @@ const headers = { "Cache-Control": "no-store" };
 
 export async function GET() {
   try {
-    const { hotlines, storefrontBanner: banner } = await getSettings();
+    const { hotlines, storefrontBanner: banner, storefrontAppearance: appearance } = await getSettings();
     const products = await db
       .select({
         id: schema.products.id,
@@ -18,7 +18,7 @@ export async function GET() {
       })
       .from(schema.products)
       .where(and(inArray(schema.products.code, [...STOREFRONT_CODES]), eq(schema.products.active, true)));
-    if (!products.length) return Response.json({ products: [], hotlines, banner }, { headers });
+    if (!products.length) return Response.json({ products: [], hotlines, banner, appearance }, { headers });
 
     const ids = products.map(({ id }) => id);
     const [variants, offers, colors] = await Promise.all([
@@ -50,6 +50,7 @@ export async function GET() {
     return Response.json({
       hotlines,
       banner,
+      appearance,
       products: products.map((product) => ({
         ...product,
         variants: variants.filter((variant) => variant.productId === product.id).map(({ id, color, size, stock }) => ({

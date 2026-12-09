@@ -166,7 +166,8 @@ function renderSaleShelves() {
   }
   const product = find("al62");
   const offer = product.offers.at(-1);
-  document.querySelector("#sale-video-heading").textContent = offer.badge ? offer.badge + " the AL62 bundle" : "The AL62 bundle";
+  const title = storefrontAppearance?.motion?.title;
+  document.querySelector("#sale-video-heading").textContent = title || (offer.badge ? offer.badge + " the AL62 bundle" : "The AL62 bundle");
   document.querySelector(".video-offer").innerHTML = `<span class="video-price">${offerPriceMarkup(offer)}</span><span>${htmlText(offer.label)}${offer.shipping === 0 ? " · Free shipping" : ""}</span>`;
 }
 
@@ -188,6 +189,39 @@ function renderStoreHotlines(hotlines) {
 function setupVideoCarousel() {
   const section = document.querySelector("#sale-video");
   const track = section.querySelector(".sale-video-track");
+  const motion = storefrontAppearance?.motion;
+  if (motion) {
+    section.hidden = !motion.enabled || !motion.clips.length;
+    if (section.hidden) return;
+    for (const [selector, value] of [
+      [".sale-video-head .eyebrow", motion.label],
+      [".sale-video-copy .eyebrow", motion.eyebrow],
+      [".sale-video-description", motion.description],
+      [".sale-video-copy .button", motion.buttonText],
+    ]) {
+      if (value) section.querySelector(selector).textContent = value;
+    }
+    if (motion.buttonLink) section.querySelector(".sale-video-copy .button").href = motion.buttonLink;
+    track.replaceChildren(...motion.clips.map((clip) => {
+      const figure = document.createElement("figure");
+      figure.className = "sale-video-slide";
+      const video = document.createElement("video");
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "none";
+      video.width = 432;
+      video.height = 768;
+      if (clip.poster) video.poster = clip.poster;
+      video.setAttribute("aria-label", clip.caption);
+      const src = new URL(clip.src, location.href);
+      if (clip.start || clip.end !== null) src.hash = "t=" + clip.start + (clip.end === null ? "" : "," + clip.end);
+      video.src = src.href;
+      const caption = document.createElement("figcaption");
+      caption.textContent = clip.caption;
+      figure.append(video, caption);
+      return figure;
+    }));
+  }
   const slides = [...track.querySelectorAll(".sale-video-slide")];
   const videos = [...track.querySelectorAll("video")];
   const prev = section.querySelector('[data-video-step="-1"]');
@@ -198,6 +232,7 @@ function setupVideoCarousel() {
   }
   for (const button of [prev, next]) {
     button.addEventListener("click", () => {
+      if (slides.length < 2) return;
       const width = slides[1].offsetLeft - slides[0].offsetLeft;
       track.scrollBy({ left: width * Number(button.dataset.videoStep), behavior: reducedMotion.matches ? "instant" : "smooth" });
     });
@@ -294,7 +329,30 @@ function renderJournalAndSupport() {
     <li><a href="/policy/returns"><span>Returns and exchanges</span></a></li>`;
 }
 
+function applyHomeCopy(homeCopy) {
+  if (!homeCopy) return;
+  const targets = {
+    shippingNote: ".announcement-group a",
+    paymentNote: ".announcement-group span:nth-child(3)",
+    giftsTitle: "#gifts-heading",
+    flashTitle: "#flash-heading",
+    flashNote: "#flash-sale .section-note",
+    collectionTitle: "#collection-heading",
+    packsTitle: "#bundles-heading",
+    packsNote: "#bundles .section-note",
+    featuredTitle: "#featured-heading",
+    aboutTitle: "#about-heading",
+    aboutText: ".about-copy > p:nth-of-type(2)",
+    journalTitle: "#journal-heading",
+  };
+  for (const [key, selector] of Object.entries(targets)) {
+    if (homeCopy[key]) document.querySelectorAll(selector).forEach((element) => { element.textContent = homeCopy[key]; });
+  }
+  if (homeCopy.aboutImage) document.querySelector(".about-photo img").src = homeCopy.aboutImage;
+}
+
 function setupStorefront() {
+  applyHomeCopy(storefrontAppearance?.home);
   renderSaleShelves();
   setupVideoCarousel();
   setupSpotlight();

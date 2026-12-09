@@ -1,6 +1,7 @@
 import "server-only";
 import { db, schema } from "@/db";
 import type { I18nText } from "@/db/schema";
+import { DEFAULT_STOREFRONT_APPEARANCE, storefrontAppearanceSchema, type StorefrontAppearance } from "./storefront-appearance";
 import { DEFAULT_STOREFRONT_BANNER, storefrontBannerSchema, type StorefrontBanner } from "./storefront-banner";
 
 export type HeroSlide = {
@@ -44,6 +45,7 @@ export type StoreSettings = {
   discreetPackagingOption: boolean;
   heroSlides: HeroSlide[];
   storefrontBanner: StorefrontBanner;
+  storefrontAppearance: StorefrontAppearance;
   /** Image for the homepage "Bundle & save" block. Empty = first product photo. */
   bundleImage: string;
   faq: FaqItem[];
@@ -96,6 +98,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   bankInfo: "",
   discreetPackagingOption: true,
   storefrontBanner: DEFAULT_STOREFRONT_BANNER,
+  storefrontAppearance: DEFAULT_STOREFRONT_APPEARANCE,
   heroSlides: [
     {
       image: "/banners/hero-desktop.jpg",
@@ -170,7 +173,31 @@ export async function getSettings(): Promise<StoreSettings> {
   const rows = await db.select().from(schema.settings);
   const stored = Object.fromEntries(rows.map((r) => [r.key, r.value])) as Partial<StoreSettings>;
   const banner = storefrontBannerSchema.safeParse({ ...DEFAULT_STOREFRONT_BANNER, ...stored.storefrontBanner });
-  return { ...DEFAULT_SETTINGS, ...stored, storefrontBanner: banner.success ? banner.data : DEFAULT_STOREFRONT_BANNER };
+  const defaults = DEFAULT_STOREFRONT_APPEARANCE;
+  const current = stored.storefrontAppearance;
+  const updatedSideClip = defaults.motion.clips.find((clip) => clip.id === "side-fit");
+  const clips = current?.motion?.clips;
+  const appearance = storefrontAppearanceSchema.safeParse({
+    timing: { ...defaults.timing, ...current?.timing },
+    campaign: { ...defaults.campaign, ...current?.campaign },
+    images: { ...defaults.images, ...current?.images },
+    slides: { ...defaults.slides, ...current?.slides },
+    home: { ...defaults.home, ...current?.home },
+    motion: {
+      ...defaults.motion,
+      ...current?.motion,
+      clips: Array.isArray(clips) && updatedSideClip ? clips.map((clip) => ({
+        ...clip,
+        src: clip?.src === updatedSideClip.src.split("?")[0] ? updatedSideClip.src : clip?.src,
+        poster: clip?.poster === updatedSideClip.poster.split("?")[0] ? updatedSideClip.poster : clip?.poster,
+      })) : clips ?? defaults.motion.clips,
+    },
+  });
+  return {
+    ...DEFAULT_SETTINGS, ...stored,
+    storefrontBanner: banner.success ? banner.data : DEFAULT_STOREFRONT_BANNER,
+    storefrontAppearance: appearance.success ? appearance.data : DEFAULT_STOREFRONT_APPEARANCE,
+  };
 }
 
 export async function saveSettings(patch: Partial<StoreSettings>) {
