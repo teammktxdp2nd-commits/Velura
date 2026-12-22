@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { Download, PackageCheck, Printer, RotateCcw, Truck, CheckCircle2, Undo2 } from "lucide-react";
-import { peso } from "@/lib/format";
+import { orderMoney } from "@/lib/format";
 import { CARRIERS, type ActionState } from "@/lib/admin/types";
 import { Modal, useToast } from "@/components/admin/feedback";
 import { carrierLabel, inputCls, selectCls } from "@/components/admin/ui";
@@ -186,7 +186,7 @@ export function WarehouseBoard({ rows, tab }: { rows: WhRow[]; tab: "confirmed" 
                     <div className="text-xs text-mocha">{r.time}</div>
                   </div>
                   <div className="text-right">
-                    <div className="font-semibold tabular-nums">{peso(r.total)}</div>
+                    <div className="font-semibold tabular-nums">{orderMoney(r.total, r.code)}</div>
                     <div className="text-xs text-mocha">{r.cod ? t.wh.cod : t.wh.noCod}</div>
                   </div>
                 </div>

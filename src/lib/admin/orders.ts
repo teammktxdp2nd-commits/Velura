@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, gte, ilike, inArray, isNull, lt, ne, or, sql, type SQL } from "drizzle-orm";
+import { and, desc, eq, gte, ilike, inArray, isNull, lt, ne, notLike, like, or, sql, type SQL } from "drizzle-orm";
 import { db, schema } from "@/db";
 import type { Order, OrderItem, OrderStatus } from "@/db/schema";
 import { ORDER_STATUSES } from "@/db/schema";
@@ -7,10 +7,13 @@ import type { SessionUser } from "@/lib/auth";
 import { addDays, isDateStr, manilaStart } from "./time";
 import { ORDER_TABS, type OrderTab } from "./types";
 
+import { MALAYSIA_ORDER_PATTERN } from "@/lib/malaysia";
+
 const o = schema.orders;
 
 export type OrderFilters = {
   tab: OrderTab;
+  market: "my" | "ph";
   q: string;
   from: string;
   to: string;
@@ -32,6 +35,7 @@ export function parseOrderFilters(sp: SP): OrderFilters {
   const tab = (ORDER_TABS as readonly string[]).includes(g("tab")) ? (g("tab") as OrderTab) : "new";
   return {
     tab,
+    market: g("market") === "my" ? "my" : "ph",
     q: g("q").trim().slice(0, 80),
     from: isDateStr(g("from")) ? g("from") : "",
     to: isDateStr(g("to")) ? g("to") : "",
@@ -53,7 +57,7 @@ export function canSeeOrder(user: SessionUser, order: Pick<Order, "assignedTo">)
 }
 
 function baseConditions(f: OrderFilters, user: SessionUser): SQL[] {
-  const conds: SQL[] = [];
+  const conds: SQL[] = [f.market === "my" ? like(o.code, MALAYSIA_ORDER_PATTERN) : notLike(o.code, MALAYSIA_ORDER_PATTERN)];
   const scope = scopeFor(user);
   if (scope) conds.push(scope);
   if (f.q) {
@@ -119,7 +123,8 @@ export async function listOrders(f: OrderFilters, user: SessionUser, opts: { all
   let where = orderWhere(f, user);
   if (opts.ids?.length) {
     const scope = scopeFor(user);
-    where = scope ? and(inArray(o.id, opts.ids), scope) : inArray(o.id, opts.ids);
+    const market = f.market === "my" ? like(o.code, MALAYSIA_ORDER_PATTERN) : notLike(o.code, MALAYSIA_ORDER_PATTERN);
+    where = and(inArray(o.id, opts.ids), scope, market);
   }
   const q = db.select().from(o).where(where).orderBy(desc(o.createdAt));
   const rows = opts.all ? await q.limit(20000) : await q.limit(PAGE_SIZE).offset((f.page - 1) * PAGE_SIZE);

@@ -7,16 +7,30 @@ const marketSwitch = document.querySelector("[data-market-switch]");
 
 document.documentElement.lang = storefrontLocale;
 document.title = storefrontTitle;
-marketSwitch.textContent = malaysia ? "MY" : "PH";
-marketSwitch.setAttribute("aria-label", malaysia ? "Malaysia. Tukar ke Filipina" : "Philippines. Switch to Malaysia");
-marketSwitch.href = malaysia ? "/language/en" : "/language/ms";
-marketSwitch.addEventListener("click", (event) => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const destination = new URL(marketSwitch.href);
-  destination.search = location.search;
-  destination.hash = location.hash;
-  location.assign(destination);
+const currentMarket = malaysia ? "ms" : "en";
+const marketSummary = marketSwitch.querySelector("summary");
+const marketLabel = malaysia ? "Pilih pasaran: Malaysia" : "Select market: Philippines";
+marketSummary.setAttribute("aria-label", marketLabel);
+marketSummary.title = marketLabel;
+marketSwitch.querySelector("[data-market-flag]").src = malaysia ? "assets/flag-my.svg" : "assets/flag-ph.svg";
+marketSwitch.querySelector(`[data-market="${currentMarket}"]`).setAttribute("aria-current", "true");
+marketSwitch.addEventListener("toggle", () => {
+  if (!marketSwitch.open) return;
+  for (const link of marketSwitch.querySelectorAll("[data-market]")) {
+    const destination = new URL(link.href);
+    destination.search = location.search;
+    destination.hash = location.hash;
+    link.href = destination.href;
+  }
+});
+document.addEventListener("click", (event) => {
+  if (!marketSwitch.contains(event.target)) marketSwitch.open = false;
+});
+marketSwitch.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && marketSwitch.open) {
+    marketSwitch.open = false;
+    marketSummary.focus();
+  }
 });
 
 const malayCopy = {

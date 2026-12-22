@@ -124,3 +124,18 @@ const catalog = [
     ]
   }
 ];
+
+const malaysiaProductCopy = {
+  AL62: ["Bra Renda Bunga", "Lace", "Cawan penuh berenda bunga dengan tali lebar dan panel sisi yang licin.", "Lihat kemasan renda, bentuk cawan dan jalur sisi dari dekat sebelum memilih warna."],
+  AL04: ["Bra Corak Bunga", "Lace", "Bra bercorak bunga dengan garis leher V dan tali bahu yang rata.", "Foto dekat memperlihatkan corak pada cawan dan kemasan jalur bawah."],
+  BR01: ["Bra Butang Hadapan", "Lace", "Bra bertekstur bunga dengan garis leher V dan deretan butang di tengah.", "Lihat kedudukan butang dan bentuk jalur bawah melalui gambar hadapan."],
+  BR05: ["Bra Bertekstur Rusuk", "Everyday", "Cawan bertekstur rusuk dengan tepi hadapan beralun dan tali bahu lebar.", "Gambar dekat menunjukkan tekstur cawan dan sambungan tali."],
+  BR11: ["Bra Renda Butang Hadapan", "Lace", "Bra bercorak renda dengan bukaan hadapan dan panel bawah lebar.", "Perhatikan potongan leher, kedudukan bukaan dan kemasan renda pada foto."],
+  BR55: ["Bra Cawan Bertekstur", "Everyday", "Bra dengan cawan melengkung, tekstur halus dan jalur bawah yang lebar.", "Bandingkan pandangan hadapan dan sisi untuk melihat bentuk cawan dan liputan tepi."],
+  BR68: ["Bra Renda Cawan Penuh", "Lace", "Bra renda bunga dengan tali bahu lebar dan jalur panjang di bawah cawan.", "Foto hadapan menunjukkan potongan leher membulat dan perincian bahagian tengah."],
+  BR81: ["Bra Atasan Garis Bulat", "Everyday", "Bra gaya atasan pendek dengan garis leher bulat dan permukaan yang rata.", "Lihat panjang jalur bawah dan potongan sisi pada foto penuh."],
+  BR88: ["Bra Panel Kontras", "Everyday", "Bra dengan cawan licin dan garisan kontras melengkung di sekeliling cawan.", "Bandingkan kombinasi tona serta lebar tali dan jalur bawah pada foto."],
+  BR95: ["Bra Tali Nipis", "Everyday", "Bra bercawan licin dengan tali nipis dan potongan V kecil di tengah.", "Foto hadapan menunjukkan jalinan tali, garis cawan dan kemasan di bahagian tengah."],
+  DG03: ["Bra Kemasan Emas", "Everyday", "Bra dengan garisan keemasan di bawah cawan dan hiasan kecil di tengah.", "Lihat foto dekat untuk kemasan tepi cawan dan perincian tali."],
+  DG31: ["Bra Renda Jalur Lebar", "Lace", "Bra dengan panel renda, tali bahu lebar dan tepi bawah beralun.", "Pandangan dekat menunjukkan corak renda dan sambungannya ke panel sisi."],
+};

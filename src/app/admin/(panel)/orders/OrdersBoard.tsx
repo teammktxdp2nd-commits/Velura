@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { Check, Download, Phone, PhoneMissed, XCircle } from "lucide-react";
 import type { OrderStatus } from "@/db/schema";
-import { peso } from "@/lib/format";
+import { orderMoney } from "@/lib/format";
 import { fmt } from "@/lib/admin/i18n";
 import type { ActionState } from "@/lib/admin/types";
 import { useT } from "@/components/admin/I18nProvider";
@@ -202,7 +202,7 @@ export function OrdersBoard({
                 </td>
                 <td className="max-w-64 px-2 py-3 text-cocoa">{r.summary}</td>
                 <td className="px-2 py-3 text-right">
-                  <div className="font-semibold tabular-nums">{peso(r.total)}</div>
+                  <div className="font-semibold tabular-nums">{orderMoney(r.total, r.code)}</div>
                   <div className="text-xs text-mocha">
                     {t.payment[r.payment] ?? r.payment}
                     {r.paid ? ` · ${t.orders.paidShort}` : ""}
@@ -242,7 +242,7 @@ export function OrdersBoard({
                 <div className="mt-1 text-xs text-mocha">{r.place}</div>
                 <div className="mt-2 text-sm text-cocoa">{r.summary}</div>
                 <div className="mt-2 flex items-center justify-between text-sm">
-                  <span className="font-semibold">{peso(r.total)}</span>
+                  <span className="font-semibold">{orderMoney(r.total, r.code)}</span>
                   <span className="text-xs text-mocha">
                     {t.payment[r.payment] ?? r.payment} · {r.assignedName || t.common.unassigned}
                     {r.callAttempts ? ` · ${fmt(t.orders.callsShort, { n: r.callAttempts })}` : ""}

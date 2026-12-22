@@ -6,7 +6,7 @@ import { Phone } from "lucide-react";
 import { db, schema } from "@/db";
 import type { OrderStatus } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
-import { formatDateTime, peso } from "@/lib/format";
+import { formatDateTime, orderMoney } from "@/lib/format";
 import { canSeeOrder, saleUsers, variantCatalog } from "@/lib/admin/orders";
 import { fmt, type AdminDict } from "@/lib/admin/i18n";
 import { getAdminT } from "@/lib/admin/i18n-server";
@@ -18,6 +18,8 @@ import { updateOrderCustomer, updateOrderMeta } from "../actions";
 import { OrderItemsForm, StatusActions } from "./OrderClient";
 
 export const dynamic = "force-dynamic";
+
+import { isMalaysiaOrder } from "@/lib/malaysia";
 
 function logLabel(action: string, t: AdminDict) {
   if (action.startsWith("status:")) return `→ ${t.status[action.slice(7) as OrderStatus] ?? action.slice(7)}`;
@@ -38,11 +40,12 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
   const [o] = await db.select().from(schema.orders).where(eq(schema.orders.id, orderId)).limit(1);
   if (!o || !canSeeOrder(user, o)) notFound();
 
+  const malaysia = isMalaysiaOrder(o.code);
   const [items, logs, sales, catalog, others, customer] = await Promise.all([
     db.select().from(schema.orderItems).where(eq(schema.orderItems.orderId, o.id)).orderBy(schema.orderItems.id),
     db.select().from(schema.orderLogs).where(eq(schema.orderLogs.orderId, o.id)).orderBy(desc(schema.orderLogs.createdAt), desc(schema.orderLogs.id)),
     saleUsers(),
-    variantCatalog(),
+    malaysia ? Promise.resolve([]) : variantCatalog(),
     db
       .select({ id: schema.orders.id, code: schema.orders.code, status: schema.orders.status, total: schema.orders.total, createdAt: schema.orders.createdAt })
       .from(schema.orders)
@@ -78,7 +81,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
     <div>
       <PageHeader title={fmt(t.order.title, { code: o.code })} description={fmt(t.order.meta, { created: formatDateTime(o.createdAt), updated: formatDateTime(o.updatedAt) })}>
         <StatusBadge status={o.status} t={t} />
-        <Link href="/admin/orders" className="btn-ghost px-3 py-2 text-sm">
+        <Link href={malaysia ? "/admin/orders?market=my" : "/admin/orders"} className="btn-ghost px-3 py-2 text-sm">
           {t.order.backList}
         </Link>
       </PageHeader>
@@ -157,7 +160,14 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
                 ))}
               </ul>
             ) : null}
-            <OrderItemsForm orderId={o.id} catalog={catalog} initialItems={editItems} initialShipping={o.shippingFee} initialDiscount={o.discount} />
+            {malaysia ? <div className="space-y-3">
+              <ul className="divide-y divide-line">{items.map((item) => <li key={item.id} className="flex justify-between gap-3 py-2">
+                <span>{item.productCode} · {item.color} · {item.size} ×{item.qty}</span>
+                <span>{orderMoney(item.unitPrice * item.qty, o.code)}</span>
+              </li>)}</ul>
+              <p className="font-semibold">Tiền hàng: {orderMoney(o.total, o.code)}</p>
+              <p className="text-sm text-mocha">Phí giao hàng xác nhận riêng với khách.</p>
+            </div> : <OrderItemsForm orderId={o.id} catalog={catalog} initialItems={editItems} initialShipping={o.shippingFee} initialDiscount={o.discount} />}
             {o.couponCode ? <p className="mt-2 text-xs text-mocha">{fmt(t.order.couponUsed, { v: o.couponCode })}</p> : null}
           </Section>
         </div>
@@ -172,7 +182,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
                     {t.order.payment}
                   </label>
                   <select id="m-pay" name="paymentMethod" defaultValue={o.paymentMethod} className={selectCls}>
-                    {PAYMENT_METHODS.map((k) => (
+                    {PAYMENT_METHODS.filter((k) => !malaysia || k === "cod").map((k) => (
                       <option key={k} value={k}>
                         {t.payment[k]}
                       </option>
@@ -263,7 +273,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
                       </Link>
                       <span className="text-xs text-mocha">{formatDateTime(x.createdAt)}</span>
                       <StatusBadge status={x.status} t={t} />
-                      <span className="tabular-nums">{peso(x.total)}</span>
+                      <span className="tabular-nums">{orderMoney(x.total, x.code)}</span>
                     </li>
                   ))}
                 </ul>

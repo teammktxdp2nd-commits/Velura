@@ -76,15 +76,59 @@ async function loadCheckoutCatalog() {
   }
   try {
     const response = await fetch("/api/storefront/catalog");
-    if (!response.ok) return;
+    if (!response.ok) throw new Error("Catalog unavailable");
     const payload = await response.json();
     if (malaysia) {
       storefrontAppearance = { images: payload.appearance?.images };
-      for (const product of catalog) {
-        const local = payload.products.find(({ code }) => code === product.code);
-        if (local?.name) product.name = htmlText(local.name);
-        product.offers = [{ label: "1 bra", qty: 1, price: local?.price }];
-      }
+      const existing = new Map(catalog.map((product) => [product.code, product]));
+      const shades = {
+        HITAM: "#27252a", BLACK: "#27252a", KULIT: "#d9b99b", NUDE: "#d9b99b", BEIGE: "#d9b99b",
+        BROWN: "#76574b", COKLAT: "#76574b", "CHOCOLATE BROWN": "#523b31", GREY: "#8d8a88",
+        GREEN: "#45634a", HIJAU: "#45634a", PURPLE: "#776491", UNGU: "#776491", "PASTEL PURPLE": "#baa9c9",
+        BLUE: "#435771", BIRU: "#435771", "LIGHT BLUE": "#a9bfda", WHITE: "#f6f3ec", PUTIH: "#f6f3ec",
+        PINK: "#b96775", "LIGHT PINK": "#e9b5c2", "MERAH JAMBU": "#cc8e99", RED: "#922b3c", MERAH: "#922b3c",
+      };
+      const labels = ["Produk dari hadapan", "Perincian produk", "Dipakai dari sisi", "Dipakai dari hadapan", "Perincian fabrik", "Pandangan belakang atau sisi"];
+      const earlierLabels = ["Dipakai dari hadapan", "Dipakai dari sisi", "Produk dari hadapan", "Perincian tali", "Perincian cawan", "Perincian jalur bawah"];
+      const available = payload.products.filter(({ code }) => malaysiaProductCopy[code]).map(({ code, name, price, colors, sizes, images, galleries, variants }) => {
+        const product = existing.get(code);
+        const [marketName, marketCollection, description, overview] = malaysiaProductCopy[code];
+        const slug = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        const colorOptions = colors.length ? colors : [""];
+        const localViews = Object.fromEntries(colorOptions.map((color) => {
+          const { generated = [], photos = [] } = galleries[color] ?? {};
+          return [slug(color) || "pos", [
+            ...generated.map(({ src, index, layout }) => ({ src, label: (layout === "reference" ? labels : earlierLabels)[index] })),
+            ...(color ? photos : images).map((src, index) => ({ src, label: "Foto POS " + (index + 1) })),
+          ]];
+        }));
+        const shownColors = colorOptions.map((color) => [slug(color) || "pos", color || "Warna belum tersedia", shades[color] || "#e6d9cb"]);
+        if (code === "AL62") {
+          for (const [color, folder] of [["hitam", "black"], ["kulit", "sand"]]) {
+            if (!localViews[color]?.length && localViews[color]) {
+              localViews[color] = [4, 3, 6, 1, 2, 5].map((number, index) => ({
+                src: `assets/al62/${folder}/${number}.webp`,
+                label: [labels[3], labels[2], labels[5], labels[0], labels[1], labels[4]][index],
+              }));
+            }
+          }
+        }
+        const showcaseColors = shownColors.filter(([key]) => localViews[key].length >= 6);
+        shownColors.sort((a, b) => Number(showcaseColors.includes(b)) - Number(showcaseColors.includes(a)));
+        for (const [key] of shownColors) {
+          if (!localViews[key]?.length) localViews[key] = [{ src: "assets/mark.svg", label: "Foto warna ini belum tersedia" }];
+        }
+        const marketGallery = localViews[shownColors[0][0]];
+        const item = {
+          overview: "", highlights: [], specifications: [], care: [], description: "", ...product,
+          id: code.toLowerCase(), code, name: marketName, collection: marketCollection, description, overview, showcaseColors,
+          localViews, marketGallery, marketVariants: variants.map((variant) => ({ ...variant, colorKey: slug(variant.color) || "pos" })),
+          colors: shownColors, sizes, offers: [{ label: "1 bra", qty: 1, paid: 1, price }],
+        };
+        liveCatalog.set(code, { id: code, code, price, variants: item.marketVariants.map((v) => ({ ...v, colorName: v.color || "—" })), offers: [] });
+        return item;
+      }).filter((item) => item.showcaseColors.length);
+      catalog.splice(0, catalog.length, ...available);
       return;
     }
     for (const product of payload.products) liveCatalog.set(product.code, product);
@@ -98,6 +142,7 @@ async function loadCheckoutCatalog() {
     }
     checkoutAvailable = true;
   } catch {
+    if (malaysia) catalog.length = 0;
     checkoutAvailable = false;
   }
 }
@@ -269,6 +314,58 @@ function configurePurchase(product, form, getGalleryColour, previewColour) {
   renderPieces();
 }
 
+function configureMalaysiaPurchase(product, form, initialColor, previewColour) {
+  const colors = form.querySelector("[data-market-colors]");
+  const sizes = form.querySelector("[data-market-sizes]");
+  const price = form.querySelector(".detail-price");
+  const message = form.querySelector(".purchase-message");
+  const output = form.querySelector(".pack-count");
+  const [minus, plus] = form.querySelectorAll("[data-qty-step]");
+  const buttons = [...form.querySelectorAll("button[type=submit]")];
+  let quantity = 1;
+  let selectedColor = initialColor[0];
+  let selectedSize = "";
+  const choices = () => product.marketVariants.filter(({ colorKey }) => colorKey === selectedColor);
+  const selected = () => choices().find(({ size }) => size === selectedSize);
+  function refresh() {
+    const variant = selected();
+    const limit = Math.min(20, variant?.stock ?? 1);
+    quantity = Math.min(quantity, limit);
+    output.value = String(quantity);
+    minus.disabled = quantity <= 1;
+    plus.disabled = quantity >= limit;
+    price.textContent = variant?.price != null ? money(variant.price) : "Harga belum tersedia";
+    const canBuy = variant?.price != null;
+    buttons.forEach((button) => { button.disabled = !canBuy; });
+    buttons.at(-1).textContent = canBuy ? "Beli sekarang · " + money(variant.price * quantity) : "Beli sekarang";
+    message.textContent = "";
+  }
+  function selectColor(key) {
+    selectedColor = key;
+    colors.querySelectorAll("input").forEach((input) => { input.checked = input.value === key; });
+    const stockSizes = [...new Set(choices().map(({ size }) => size))];
+    if (!stockSizes.includes(selectedSize)) selectedSize = stockSizes[0] ?? "";
+    sizes.innerHTML = stockSizes.map((size) => `<label class="piece-pill"><input type="radio" name="market-size" value="${htmlText(size)}" ${size === selectedSize ? "checked" : ""}><span>${htmlText(size || "Satu saiz")}</span></label>`).join("");
+    refresh();
+  }
+  colors.addEventListener("change", (event) => {
+    selectColor(event.target.value);
+    previewColour(event.target.value);
+  });
+  sizes.addEventListener("change", (event) => { selectedSize = event.target.value; refresh(); });
+  minus.addEventListener("click", () => { quantity--; refresh(); });
+  plus.addEventListener("click", () => { quantity++; refresh(); });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const variant = selected();
+    if (variant?.price == null) return;
+    if (addPurchase(liveCatalog.get(product.code), { id: null }, [variant], quantity, message)) {
+      openDialog("bag");
+    }
+  });
+  selectColor(selectedColor);
+  return selectColor;
+}
 const CART_KEY = malaysia ? "velura_cart_my_v1" : "velura_cart_v1";
 
 const storefrontCoupon = new URLSearchParams(location.search).get("coupon");
@@ -325,6 +422,68 @@ function addPurchase(live, offer, variants, count, message) {
     return false;
   }
 }
+
+function malaysiaCheckoutLines(lines) {
+  return lines.map((line) => {
+    const entry = liveCatalog.get(line.productId);
+    const variant = entry?.variants.find(({ id }) => id === line.variantIds?.[0]);
+    return variant?.price != null ? { id: variant.id, count: line.count, unitSen: Math.round(variant.price * 100) } : null;
+  });
+}
+
+function malaysiaCheckoutMarkup(cart) {
+  const lines = malaysiaCheckoutLines(cart);
+  if (lines.some((line) => !line)) return "<p>Semak semula pilihan dalam beg sebelum membuat pesanan.</p>";
+  const subtotal = lines.reduce((sum, { unitSen, count }) => sum + unitSen * count, 0) / 100;
+  return `<form class="my-order-form" data-malaysia-checkout>
+    <h3>Maklumat penghantaran</h3>
+    <p>Jumlah barang: <strong>${money(subtotal)}</strong>. Pasukan Velura akan mengesahkan caj penghantaran sebelum penghantaran.</p>
+    <label>Nama penerima<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label>
+    <label>Nombor telefon<input name="phone" type="tel" autocomplete="tel" maxlength="22" placeholder="+60" required></label>
+    <label>Alamat penghantaran<input name="address" autocomplete="street-address" minlength="5" maxlength="250" required></label>
+    <label>Bandar<input name="city" autocomplete="address-level2" minlength="2" maxlength="80" required></label>
+    <label>Negeri<input name="state" autocomplete="address-level1" minlength="2" maxlength="80" required></label>
+    <label>Poskod<input name="postcode" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></label>
+    <label>Catatan (pilihan)<textarea name="note" maxlength="500"></textarea></label>
+    <p>Bayar semasa penghantaran</p>
+    <button type="submit" class="button primary">Hantar pesanan</button>
+    <p role="status" data-malaysia-order-status></p>
+  </form>`;
+}
+
+document.addEventListener("submit", async (event) => {
+  const form = event.target;
+  if (!form.matches("[data-malaysia-checkout]")) return;
+  event.preventDefault();
+  const submit = form.querySelector("[type=submit]");
+  if (submit.disabled) return;
+  const status = form.querySelector("[data-malaysia-order-status]");
+  const lines = malaysiaCheckoutLines(readPurchaseCart().lines);
+  if (!lines.length || lines.some((line) => !line)) return;
+  const requestId = form.dataset.requestId ||= crypto.randomUUID();
+  submit.disabled = true;
+  status.textContent = "Sedang menghantar pesanan…";
+  try {
+    const response = await fetch("/api/storefront/malaysia-orders", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), requestId, lines }),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) {
+      status.textContent = result.reason === "changed" ? "Harga atau stok telah berubah. Muat semula halaman dan semak beg anda."
+        : result.reason === "input" ? "Semak nombor telefon Malaysia, poskod dan alamat anda." : "Pesanan belum diterima. Cuba lagi.";
+      return;
+    }
+    localStorage.removeItem(CART_KEY);
+    saveBag();
+    const bag = document.querySelector("#bag-contents");
+    bag.innerHTML = `<p role="status">Pesanan diterima. Nombor pesanan: <strong>${htmlText(result.code)}</strong>.</p>`;
+  } catch {
+    status.textContent = "Sambungan terputus. Cuba lagi untuk menyemak pesanan anda.";
+  } finally {
+    submit.disabled = false;
+  }
+});
 
 function goToCheckout() {
   location.assign("/checkout");

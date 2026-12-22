@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { can, getSessionUser } from "@/lib/auth";
+import { isMalaysiaOrder } from "@/lib/malaysia";
 import { formatDateTime } from "@/lib/format";
 import { colorNameMap, itemsSummary, listOrders, parseOrderFilters } from "@/lib/admin/orders";
 import { parseIds } from "@/lib/admin/warehouse";
@@ -33,9 +34,10 @@ export async function GET(req: NextRequest) {
       { header: x.address, key: "address", width: 30 },
       { header: x.items, key: "items", width: 40 },
       { header: x.pieces, key: "pieces", width: 8 },
-      { header: x.subtotal, key: "subtotal", width: 11, numFmt: MONEY_FMT },
+      { header: x.subtotal, key: "subtotal", width: 11, numFmt: f.market === "my" ? "0.00" : MONEY_FMT },
       { header: x.discount, key: "discount", width: 11, numFmt: MONEY_FMT },
       { header: x.shipping, key: "shippingFee", width: 10, numFmt: MONEY_FMT },
+      { header: "Currency", key: "currency", width: 10 },
       { header: x.total, key: "total", width: 12, numFmt: MONEY_FMT },
       { header: x.payment, key: "payment", width: 14 },
       { header: x.paid, key: "paid", width: 8 },
@@ -62,10 +64,11 @@ export async function GET(req: NextRequest) {
       address: o.address,
       items: itemsSummary(o.items, colors),
       pieces: o.items.reduce((s, i) => s + i.qty, 0),
-      subtotal: o.subtotal,
-      discount: o.discount,
-      shippingFee: o.shippingFee,
-      total: o.total,
+      currency: isMalaysiaOrder(o.code) ? "MYR" : "PHP",
+      subtotal: o.subtotal / (isMalaysiaOrder(o.code) ? 100 : 1),
+      discount: o.discount / (isMalaysiaOrder(o.code) ? 100 : 1),
+      shippingFee: o.shippingFee / (isMalaysiaOrder(o.code) ? 100 : 1),
+      total: o.total / (isMalaysiaOrder(o.code) ? 100 : 1),
       payment: t.payment[o.paymentMethod] ?? o.paymentMethod,
       paid: o.paid ? t.common.yes : "",
       sale: o.assignedName,

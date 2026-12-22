@@ -157,14 +157,21 @@ function setupFeedback(product) {
 function renderSaleShelves() {
   const gifts = catalog.filter((product) => product.offers.at(-1).label.toLowerCase().includes("panti"));
   const flash = catalog.filter((product) => product.offers.at(-1).badge);
-  const shelves = [["gift-grid", gifts], ["flash-grid", flash], ["bundle-grid", catalog]];
+  const bundles = malaysia ? catalog.filter((product) => product.offers.some(({ qty }) => qty > 1)) : catalog;
+  const shelves = [["gift-grid", gifts], ["flash-grid", flash], ["bundle-grid", bundles]];
   for (const [id, products] of shelves) {
-    document.getElementById(id).innerHTML = products.map((product, index) => {
+    const shelf = document.getElementById(id);
+    if (malaysia && products.length === 0) shelf.closest("section").hidden = true;
+    shelf.innerHTML = products.map((product, index) => {
       const pose = id === "gift-grid" || (id === "bundle-grid" && index % 2) ? "alternate" : "editorial";
       return productCard(product, "bundle", pose, id === "gift-grid");
     }).join("");
   }
   const product = find("al62");
+  if (!product) {
+    document.querySelector("#sale-video").hidden = true;
+    return;
+  }
   const offer = product.offers.at(-1);
   const title = storefrontAppearance?.motion?.title;
   document.querySelector("#sale-video-heading").textContent = title || (offer.badge ? offer.badge + " the AL62 bundle" : malaysia ? "AL62" : "The AL62 bundle");
@@ -288,7 +295,7 @@ function setupSpotlight() {
       ], { duration: 310, easing: "ease-out" });
     }
     rail.innerHTML = positions.map((product, position) =>
-      `<div class="spotlight-item ${position === 1 ? "current" : "neighbour"}">${productCard(product, "bundle", "editorial")}</div>`
+      `<div class="spotlight-item ${position === 1 ? "current" : "neighbour"}">${productCard(product, malaysia ? "style" : "bundle", "editorial")}</div>`
     ).join("");
     translateMarketCopy(rail);
     document.querySelector("#featured-status").textContent = (malaysia ? "Gaya pilihan: " : "In the spotlight: ") + catalog[index].name;
@@ -307,12 +314,21 @@ function setupSpotlight() {
 function renderJournalAndSupport() {
   const dialog = document.querySelector("#article-dialog");
   const journal = document.querySelector("#journal-grid");
-  journal.innerHTML = journalPosts.map((post) => {
+  const posts = malaysia ? catalog.map((product) => ({
+    id: product.id, product: product.id, title: product.name, intro: product.description,
+    paragraphs: [product.overview],
+  })) : journalPosts.filter((post) => find(post.product));
+  if (malaysia && !posts.length) journal.closest("section").hidden = true;
+  if (malaysia) {
+    document.querySelector("#journal-heading").textContent = "Kenali koleksi Velura";
+    document.querySelector("#journal .eyebrow").textContent = "Panduan koleksi";
+  }
+  journal.innerHTML = posts.map((post) => {
     const product = find(post.product);
     return `<article class="journal-card">
       <button type="button" class="journal-entry" data-journal-post="${post.id}">
-        <img src="${photo(product, product.colors[0], post.shot + "-mobile")}" loading="lazy" alt="" width="520" height="694">
-        <span class="journal-copy"><strong>${post.title}</strong><span>${post.intro}</span><span class="merch-link">Read article</span></span>
+        <img src="${malaysia ? cardModelPhoto(product, product.colors[0], "editorial") : photo(product, product.colors[0], post.shot + "-mobile")}" loading="lazy" alt="" width="520" height="694">
+        <span class="journal-copy"><strong>${post.title}</strong><span>${post.intro}</span><span class="merch-link">${malaysia ? "Lihat butiran" : "Read article"}</span></span>
       </button>
     </article>`;
   }).join("");
@@ -320,6 +336,10 @@ function renderJournalAndSupport() {
     const button = event.target.closest("[data-journal-post]");
     if (!button) return;
     const post = journalPosts.find((entry) => entry.id === button.dataset.journalPost);
+    if (malaysia) {
+      location.hash = detailsUrl(find(post.product));
+      return;
+    }
     dialog.querySelector("#article-title").textContent = post.title;
     dialog.querySelector("#article-body").innerHTML = post.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("");
     openDialog("article");
@@ -355,8 +375,9 @@ function applyHomeCopy(homeCopy) {
 function setupStorefront() {
   applyHomeCopy(storefrontAppearance?.home);
   renderSaleShelves();
-  setupVideoCarousel();
-  setupSpotlight();
+  if (!document.querySelector("#sale-video").hidden) setupVideoCarousel();
+  if (catalog.length) setupSpotlight();
+  else document.querySelector("#featured").hidden = true;
   renderJournalAndSupport();
 }
 

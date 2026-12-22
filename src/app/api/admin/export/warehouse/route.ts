@@ -1,7 +1,8 @@
 import type { NextRequest } from "next/server";
 import { can, getSessionUser } from "@/lib/auth";
 import { parseIds, warehouseOrders, WAREHOUSE_TABS, type WarehouseTab } from "@/lib/admin/warehouse";
-import { excelResponse, MONEY_FMT } from "@/lib/admin/excel";
+import { isMalaysiaOrder } from "@/lib/malaysia";
+import { excelResponse } from "@/lib/admin/excel";
 import { getAdminT } from "@/lib/admin/i18n-server";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +29,8 @@ export async function GET(req: NextRequest) {
       color: l.colorName,
       size: l.size,
       qty: l.qty,
-      cod: i === 0 ? o.codAmount : null,
+      cod: i === 0 ? o.codAmount / (isMalaysiaOrder(o.code) ? 100 : 1) : null,
+      currency: i === 0 ? (isMalaysiaOrder(o.code) ? "MYR" : "PHP") : "",
       gift: i === 0 ? o.gifts.join(", ") : "",
       discreet: i === 0 && o.discreetPackaging ? t.common.yes : "",
       note: i === 0 ? [o.customerNote, o.saleNote].filter(Boolean).join(" | ") : "",
@@ -46,7 +48,8 @@ export async function GET(req: NextRequest) {
       { header: x.color, key: "color", width: 12 },
       { header: x.size, key: "size", width: 8 },
       { header: x.qty, key: "qty", width: 6 },
-      { header: x.cod, key: "cod", width: 12, numFmt: MONEY_FMT },
+      { header: x.cod, key: "cod", width: 12, numFmt: "0.##" },
+      { header: "Currency", key: "currency", width: 10 },
       { header: x.gift, key: "gift", width: 18 },
       { header: x.discreet, key: "discreet", width: 10 },
       { header: x.note, key: "note", width: 30 },

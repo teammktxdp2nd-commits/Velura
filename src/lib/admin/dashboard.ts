@@ -1,5 +1,5 @@
 import "server-only";
-import { and, gte, inArray, lt, sql } from "drizzle-orm";
+import { and, gte, inArray, lt, notLike, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import type { OrderStatus } from "@/db/schema";
 import { ORDER_STATUSES } from "@/db/schema";
@@ -8,6 +8,8 @@ import type { AdminDict } from "./i18n";
 import type { SessionUser } from "@/lib/auth";
 import { scopeFor } from "./orders";
 import { manilaDateStr, type ResolvedRange } from "./time";
+
+import { MALAYSIA_ORDER_PATTERN } from "@/lib/malaysia";
 
 const CONFIRMED_OR_LATER: OrderStatus[] = ["confirmed", "packed", "shipped", "delivered", "returned"];
 
@@ -18,7 +20,7 @@ const pct = (a: number, b: number) => (b > 0 ? a / b : null);
 export async function getDashboard(range: ResolvedRange, user: SessionUser, t: AdminDict) {
   const o = schema.orders;
   const scope = scopeFor(user);
-  const inRange = and(gte(o.createdAt, range.start), lt(o.createdAt, range.end), scope);
+  const inRange = and(gte(o.createdAt, range.start), lt(o.createdAt, range.end), scope, notLike(o.code, MALAYSIA_ORDER_PATTERN));
 
   const [rows, users, newCustomers] = await Promise.all([
     db

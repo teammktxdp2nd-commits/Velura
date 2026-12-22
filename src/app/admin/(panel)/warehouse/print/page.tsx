@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
-import { formatDateTime, peso } from "@/lib/format";
+import { formatDateTime, orderMoney } from "@/lib/format";
 import { parseIds, warehouseOrders } from "@/lib/admin/warehouse";
 import { fmt } from "@/lib/admin/i18n";
 import { getAdminT } from "@/lib/admin/i18n-server";
@@ -45,7 +45,7 @@ export default async function PrintPage({ searchParams }: { searchParams: Promis
               </div>
               <div className="text-right">
                 <div className="text-xs uppercase tracking-wider">{o.codAmount ? t.print.cod : fmt(t.print.paymentPaid, { m: t.payment[o.paymentMethod] ?? o.paymentMethod, paid: o.paid ? t.print.paidSuffix : "" })}</div>
-                <div className="text-xl font-bold">{peso(o.codAmount)}</div>
+                <div className="text-xl font-bold">{orderMoney(o.codAmount, o.code)}</div>
               </div>
             </header>
             {o.discreetPackaging ? (

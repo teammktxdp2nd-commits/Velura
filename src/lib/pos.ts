@@ -12,6 +12,7 @@ type PosVariation = {
   display_id: string | null;
   fields: PosField[] | null;
   retail_price: number;
+  retail_price_by_currency?: { currency: string; retailPriceByCurrency: string | number }[] | null;
   remain_quantity: number;
   images: string[] | null;
   is_hidden: boolean | null;
@@ -21,6 +22,7 @@ type PosProduct = {
   id: string;
   name: string;
   custom_id: string | null;
+  image?: string | null;
   variations: PosVariation[];
 };
 
@@ -60,6 +62,37 @@ export async function fetchPosProduct(shopId: string, code: string, options?: { 
   if (!json.success) throw new Error("POS từ chối yêu cầu (kiểm tra API key)");
   const wanted = code.trim().toUpperCase();
   return json.data.find((p) => (p.custom_id || "").trim().toUpperCase() === wanted) ?? null;
+}
+
+export async function listPosProducts(shopId: string, key: string, signal: AbortSignal): Promise<PosProduct[]> {
+  const products: PosProduct[] = [];
+  for (let page = 1, totalPages = 1; page <= totalPages; page++) {
+    const query = new URLSearchParams({ api_key: key, page_size: "50", page_number: String(page) });
+    const response = await fetch(`${POS_BASE}/shops/${encodeURIComponent(shopId)}/products?${query}`, {
+      cache: "no-store", signal, redirect: "error",
+    });
+    if (!response.ok) throw new Error(`POS catalog HTTP ${response.status}`);
+    const result: { success: boolean; data: PosProduct[]; total_pages: number } = await response.json();
+    if (!result.success || !Array.isArray(result.data)) throw new Error("POS catalog unavailable");
+    products.push(...result.data);
+    totalPages = result.total_pages;
+  }
+  return products;
+}
+
+export function malaysiaVariantDetails(variant: PosVariation, shopId: string) {
+  const myr = variant.retail_price_by_currency?.find(({ currency }) => currency === "MYR");
+  // POS reports MYR as the base currency for shop 407285523. Values are stored in sen.
+  const sen = Number(myr?.retailPriceByCurrency ?? (shopId === "407285523" ? variant.retail_price : 0));
+  const fields = variant.fields ?? [];
+  const value = (names: string[]) => fields.find(({ name }) => names.includes(name.trim().toUpperCase()))?.value?.trim();
+  const sku = variant.display_id?.toUpperCase().split("-").slice(1) ?? [];
+  const sizeToken = /^(?:XS|S|M|L|XL|[2-9]XL|[0-9]{2})$/;
+  const size = value(["SIZE", "KÍCH THƯỚC"]) || sku.find((token) => sizeToken.test(token)) || "";
+  const color = value(["MÀU", "MAU", "COLOR", "COLOUR"]) || sku.filter((token) => !sizeToken.test(token)).join(" ");
+  return { color: color.toUpperCase(), size: size.toUpperCase(), stock: variant.remain_quantity,
+    sen: Number.isSafeInteger(sen) && sen > 0 ? sen : 0 };
+
 }
 
 export type SyncResult = { code: string; ok: boolean; message: string };

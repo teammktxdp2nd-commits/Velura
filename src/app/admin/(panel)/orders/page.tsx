@@ -17,6 +17,7 @@ export async function generateMetadata() {
 function qs(f: OrderFilters, patch: Partial<OrderFilters> = {}) {
   const m = { ...f, ...patch };
   const p = new URLSearchParams();
+  if (m.market === "my") p.set("market", "my");
   if (m.tab !== "new") p.set("tab", m.tab);
   if (m.q) p.set("q", m.q);
   if (m.from) p.set("from", m.from);
@@ -39,6 +40,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
     saleUsers(),
     colorNameMap(),
   ]);
+  const my = f.market === "my";
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   const board: BoardRow[] = rows.map((o) => ({
@@ -61,10 +63,10 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
 
   return (
     <div>
-      <PageHeader title={t.orders.title} description={user.role === "sale" ? t.orders.saleScope : undefined}>
-        <Link href="/admin/orders/new" className="btn-primary px-4 py-2.5 text-sm">
+      <PageHeader title={my ? "Đơn hàng Malaysia" : t.orders.title} description={user.role === "sale" ? t.orders.saleScope : undefined}>
+        {my ? <Link href="/admin/orders" className="chip">Philippines</Link> : <Link href="/admin/orders/new" className="btn-primary px-4 py-2.5 text-sm">
           <Plus className="size-4" /> {t.orders.createManual}
-        </Link>
+        </Link>}
       </PageHeader>
       {deleted ? <p className="mb-3 rounded-xl bg-sand px-4 py-2.5 text-sm">{fmt(t.orders.deletedMsg, { code: deleted })}</p> : null}
 
@@ -83,6 +85,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
       </nav>
 
       <form className="card mb-4 grid gap-2 p-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto]" action="/admin/orders">
+        {my ? <input type="hidden" name="market" value="my" /> : null}
         <input type="hidden" name="tab" value={f.tab} />
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mocha" />

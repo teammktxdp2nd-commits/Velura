@@ -1,3 +1,5 @@
+import { isMalaysiaOrder } from "./malaysia";
+
 export function peso(n: number, symbol = "₱") {
   return `${symbol}${Math.round(n).toLocaleString("en-PH")}`;
 }
@@ -36,4 +38,8 @@ export function formatDateTime(d: Date | string | null | undefined) {
     hour: "2-digit",
     minute: "2-digit",
   });
+}
+
+export function orderMoney(amount: number, code: string) {
+  return isMalaysiaOrder(code) ? new Intl.NumberFormat("ms-MY", { style: "currency", currency: "MYR" }).format(amount / 100) : peso(amount);
 }

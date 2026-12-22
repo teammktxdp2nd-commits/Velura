@@ -86,6 +86,11 @@ export function AdminShell({
           </Link>
         );
       })}
+      {items.some((n) => n.section === "orders") ? (
+        <Link href="/admin/orders?market=my" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-cocoa hover:bg-sand">
+          <ClipboardList className="size-[18px] shrink-0" aria-hidden /> Đơn Malaysia
+        </Link>
+      ) : null}
     </nav>
   );
 

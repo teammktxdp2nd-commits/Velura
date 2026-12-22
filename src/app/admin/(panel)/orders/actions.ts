@@ -9,6 +9,7 @@ import { ORDER_STATUSES, type Order } from "@/db/schema";
 import { requireUser, type SessionUser } from "@/lib/auth";
 import { addLog, changeStatus, computeFlags, randomCode, upsertCustomer } from "@/lib/orders";
 import { getSettings } from "@/lib/settings";
+import { isMalaysiaOrder, normalizeMalaysiaPhone } from "@/lib/malaysia";
 import { normalizePhone, peso } from "@/lib/format";
 import { canSeeOrder, itemsSummary, moveStock, RESERVED_STATUSES } from "@/lib/admin/orders";
 import { fmt, type AdminDict } from "@/lib/admin/i18n";
@@ -176,11 +177,12 @@ export async function updateOrderCustomer(_prev: ActionState, fd: FormData): Pro
   const parsed = customerSchema.safeParse(Object.fromEntries(fd));
   if (!parsed.success) return fail(parsed.error.issues[0]?.path[0] === "name" ? t.order.enterName : t.common.invalid);
   const d = parsed.data;
-  const phone = normalizePhone(d.phone);
-  if (!phone) return fail(t.common.phoneInvalid);
   const o = await loadOrder(user, d.id);
   if (!o) return fail(t.orders.notFoundOrNoAccess);
-  const customer = await upsertCustomer({
+  const malaysia = isMalaysiaOrder(o.code);
+  const phone = malaysia ? normalizeMalaysiaPhone(d.phone) : normalizePhone(d.phone);
+  if (!phone) return fail(t.common.phoneInvalid);
+  const customer = malaysia ? null : await upsertCustomer({
     phone,
     name: d.name,
     email: d.email || null,
@@ -212,7 +214,7 @@ export async function updateOrderCustomer(_prev: ActionState, fd: FormData): Pro
       barangay: d.barangay,
       address: d.address,
       customerNote: d.customerNote,
-      customerId: customer.id,
+      customerId: customer?.id ?? o.customerId,
       updatedAt: new Date(),
     })
     .where(eq(schema.orders.id, o.id));
@@ -311,6 +313,7 @@ export async function saveOrderItems(payload: unknown): Promise<ActionState> {
   if (!parsed.success) return fail(parsed.error.issues[0]?.path[0] === "items" ? t.order.needItem : t.common.invalid);
   const d = parsed.data;
   const o = await loadOrder(user, d.orderId);
+  if (o && isMalaysiaOrder(o.code)) return fail("Đơn Malaysia dùng giá và biến thể từ danh mục Malaysia.");
   if (!o) return fail(t.orders.notFoundOrNoAccess);
   const old = await db.select().from(schema.orderItems).where(eq(schema.orderItems.orderId, o.id));
   const oldById = new Map(old.map((it) => [it.id, it]));

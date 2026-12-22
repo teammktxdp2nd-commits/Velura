@@ -9,13 +9,13 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/mulish-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/studio-campaign/lookbook.webp" media="(width > 1200px)" imagesrcset="assets/studio-campaign/lookbook-small.webp 1086w, assets/studio-campaign/lookbook.webp 2172w" imagesizes="(max-width: 1920px) 100vw, 1920px">
-  <link rel="stylesheet" href="styles.css?v=6-market-1">
-  <link rel="stylesheet" href="storefront.css?v=6-market-1">
-  <script src="catalog.js" defer></script>
-  <script src="market.js?v=1" defer></script>
-  <script src="checkout.js?v=6-market-1" defer></script>
-  <script src="storefront.js?v=6-market-1" defer></script>
-  <script src="shop.js?v=6-market-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6-market-3">
+  <link rel="stylesheet" href="storefront.css?v=6-market-11">
+  <script src="catalog.js?v=6-market-9" defer></script>
+  <script src="market.js?v=3" defer></script>
+  <script src="checkout.js?v=6-market-11" defer></script>
+  <script src="storefront.js?v=6-market-9" defer></script>
+  <script src="shop.js?v=6-market-11" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -48,7 +48,15 @@
         <a href="#about-velura">About</a>
       </nav>
       <div class="header-actions">
-        <a class="icon-button market-switch" href="/language/ms" data-market-switch aria-label="Philippines. Switch to Malaysia">PH</a>
+        <details class="market-switch" data-market-switch>
+          <summary title="Select market" aria-label="Select market">
+            <img data-market-flag src="assets/flag-ph.svg" alt="" width="24" height="16">
+          </summary>
+          <div class="market-options">
+            <a href="/language/en" data-market="en"><img src="assets/flag-ph.svg" alt="" width="24" height="16">Philippines</a>
+            <a href="/language/ms" data-market="ms"><img src="assets/flag-my.svg" alt="" width="24" height="16">Malaysia</a>
+          </div>
+        </details>
         <button class="icon-button" type="button" data-open="search" aria-label="Search">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.7" cy="10.7" r="6.4"/><path d="m15.3 15.3 4.2 4.2"/></svg>
         </button>

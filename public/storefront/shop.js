@@ -8,7 +8,7 @@ const search = document.querySelector("#search");
 const price = new Intl.NumberFormat(storefrontLocale, malaysia ? { style: "currency", currency: "MYR" } : {});
 const money = (amount) => malaysia ? price.format(amount) : "₱" + price.format(amount);
 const find = (id) => catalog.find((product) => product.id === id);
-const photo = (product, color, shot) => "assets/" + product.id + "/" + color[0] + "/" + shot + ".webp";
+const photo = (product, color, shot) => product.localViews?.[color[0]]?.[0]?.src ?? product.marketGallery?.[0]?.src ?? "assets/" + product.id + "/" + color[0] + "/" + shot + ".webp";
 const detailsUrl = (product, color) => "#product/" + product.id + (color ? "/" + color[0] : "");
 const views = [
   { number: 4, label: "Front fit" },
@@ -111,8 +111,8 @@ function saveBag() {
   translateMarketCopy(document.querySelector("#bag-contents"));
 }
 
-function swatches(product, selected) {
-  return product.colors.map((color) => `
+function swatches(product, selected, options = product.colors) {
+  return options.map((color) => `
     <button type="button" class="swatch" data-color="${color[0]}"
       aria-label="${color[1]}" title="${color[1]}" aria-pressed="${color === selected}">
       <span style="--swatch:${color[2]}"></span>
@@ -134,33 +134,48 @@ function cardUrl(product, color, mode) {
 }
 
 function cardModelPhoto(product, color, pose = "alternate") {
+  if (product.marketGallery) {
+    const gallery = product.localViews[color[0]];
+    return (gallery.find(({ label }) => label.startsWith("Dipakai dari hadapan")) ?? gallery[0]).src;
+  }
   return color[0] === product.colors[0][0]
     ? "assets/studio-campaign/" + product.id + "-" + pose + (pose === "editorial" ? "-small.webp" : ".webp")
     : photo(product, color, "4-mobile");
+}
+
+function cardPackshot(product, color) {
+  if (!product.localViews) return photo(product, color, "card");
+  const gallery = product.localViews[color[0]];
+  return (gallery.find(({ label }) => label.startsWith("Produk dari hadapan")) ?? gallery[0]).src;
+}
+
+function cardSizes(product, color) {
+  if (!product.marketVariants) return product.listingSizes || product.sizes?.map((size) => size.split(" · ")[0]) || [];
+  return [...new Set(product.marketVariants.filter(({ colorKey }) => colorKey === color[0]).map(({ size }) => size).filter(Boolean))];
 }
 
 function productCard(product, mode = "style", studioPose = "alternate", eager = false) {
   const color = product.colors.find((entry) => entry[0] === activeCardColors.get(product.id)) || product.colors[0];
   const offer = product.offers.at(-1);
   const href = cardUrl(product, color, mode);
-  const sizes = product.listingSizes || product.sizes?.map((size) => size.split(" · ")[0]) || [];
+  const sizes = cardSizes(product, color);
   const badge = offer.badge || (mode === "bundle" ? "Bundle" : "");
   const representative = color === product.colors[0];
   return `<article class="product-card" data-id="${product.id}" data-mode="${mode}" data-studio-pose="${studioPose}">
     <div class="product-media">
       <a class="product-image" data-card-link href="${href}" aria-label="${product.name} in ${color[1]}">
         <span class="card-image-layer card-model-layer"><img class="card-model" src="${cardModelPhoto(product, color, studioPose)}" alt="" width="520" height="${representative ? 650 : 694}" loading="${eager ? "eager" : "lazy"}"
-          ${representative ? `data-photo-fallback="assets/studio-campaign/${product.id}-front-small.webp"` : ""}></span>
-        <span class="card-image-layer card-packshot-layer"><img class="card-packshot" src="${photo(product, color, "card")}" alt="" width="400" height="534" loading="lazy"></span>
+          ${representative && !product.marketGallery ? `data-photo-fallback="assets/studio-campaign/${product.id}-front-small.webp"` : ""}></span>
+        <span class="card-image-layer card-packshot-layer"><img class="card-packshot" src="${cardPackshot(product, color)}" alt="" width="400" height="534" loading="lazy"></span>
       </a>
       ${badge ? `<span class="card-promo">${badge}</span>` : ""}
-      <a class="quick-buy" data-card-link href="${href}" aria-label="Choose options for ${product.name}">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 4h2l2.2 11h11.5l2-7H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
+      <a class="quick-buy" data-card-link href="${href}" aria-label="${malaysia ? "Lihat " : "Choose options for "}${product.name}">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">${malaysia && !Number.isFinite(product.offers[0].price) ? '<path d="M4 12h15m-6-6 6 6-6 6"/>' : '<path d="M3 4h2l2.2 11h11.5l2-7H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/>'}</svg>
       </a>
     </div>
     <div class="card-info">
-      <div class="swatches" role="group" aria-label="${product.name} colours">${swatches(product, color)}</div>
-      ${sizes.length ? `<ul class="card-sizes" aria-label="Available sizes">${sizes.map((size) => `<li>${size}</li>`).join("")}</ul>` : ""}
+      <div class="swatches" role="group" aria-label="${product.name} colours">${swatches(product, color, product.showcaseColors)}</div>
+      <ul class="card-sizes" aria-label="Available sizes" ${sizes.length ? "" : "hidden"}>${sizes.map((size) => `<li>${htmlText(size)}</li>`).join("")}</ul>
       <p class="sku">${product.code}</p>
       <h3><a data-card-link href="${href}">${product.name}</a></h3>
       <p class="card-price">${mode === "bundle" ? offerPriceMarkup(offer) : displayPrice(product)}</p>
@@ -192,6 +207,21 @@ function renderProducts() {
 }
 
 function heroCampaign(totalSlides, campaign) {
+  if (malaysia) {
+    const featuredProducts = catalog.filter((product) => product.marketGallery?.[0]?.src !== "assets/mark.svg").slice(0, 2);
+    const looks = featuredProducts.map((product) =>
+      `<img src="${htmlText(cardModelPhoto(product, product.colors[0], "editorial"))}" alt="${htmlText(product.name)}">`).join("");
+    return `<article class="hero-campaign" role="group" aria-roledescription="slide" aria-label="1 / ${totalSlides}">
+      <div class="hero-campaign-art hero-campaign-market" style="--market-looks: ${Math.max(1, featuredProducts.length)}">
+        <div class="hero-campaign-mosaic">${looks}</div>
+        <div class="hero-campaign-copy">
+          <p class="hero-campaign-brand">Velura Malaysia</p>
+          <h2 class="hero-campaign-sale">Koleksi bra</h2>
+          <a class="button hero-campaign-cta" href="#collection">Lihat koleksi</a>
+        </div>
+      </div>
+    </article>`;
+  }
   const biggestDiscount = Math.max(0, ...catalog.map((product) => {
     const { price, comparePrice } = product.offers.at(-1);
     return comparePrice > price ? Math.round(100 * (comparePrice - price) / comparePrice) : 0;
@@ -232,9 +262,9 @@ function heroColourPalette(product, customImage) {
   return `<div class="hero-colours">
     <p class="hero-colours-title">Colours</p>
     <ul class="hero-colour-list" style="--colours: ${product.colors.length}">
-      ${product.colors.map((colour) => `<li>
+      ${(product.showcaseColors ?? product.colors).map((colour) => `<li>
         <a class="hero-colour" href="${detailsUrl(product, colour)}" aria-label="${htmlText(product.name + " in " + colour[1])}" style="--shade: ${colour[2]}">
-          <span class="hero-colour-photo"><img src="${photo(product, colour, "card")}" loading="lazy" alt=""></span>
+          <span class="hero-colour-photo"><img src="${cardPackshot(product, colour)}" loading="lazy" alt=""></span>
           <span class="hero-colour-name">${htmlText(colour[1])}</span>
         </a>
       </li>`).join("")}
@@ -253,7 +283,7 @@ function setupHero() {
   const timing = storefrontAppearance?.timing;
   const campaign = storefrontAppearance?.campaign ?? {};
   const images = storefrontAppearance?.images;
-  let playing = false;
+  let playing = malaysia && catalog.length > 0 && !reducedMotion.matches;
   let firstVisit = true;
   let initialArtReady = false;
   let visible = false;
@@ -269,10 +299,12 @@ function setupHero() {
     const banner = storefrontAppearance?.slides?.[product.code]
       ?? (storefrontBanner?.productCode === product.code ? storefrontBanner : null);
     const title = banner?.title || product.name;
-    const main = banner?.mainImage || studio + "-editorial.webp";
-    const frontPhoto = banner?.detailImage || photo(product, color, "1-mobile");
+    const main = product.marketGallery ? cardModelPhoto(product, color, "editorial") : banner?.mainImage || studio + "-editorial.webp";
+    const frontPhoto = product.localViews ? cardPackshot(product, color) : banner?.detailImage || photo(product, color, "1-mobile");
     const hasStudioBack = product.id === "al62";
-    const backPhoto = banner?.backImage || (hasStudioBack ? studio + "-back-flat.webp?v=2" : photo(product, color, "6-mobile"));
+    const backPhoto = product.localViews
+      ? product.localViews[color[0]].find(({ label }) => label.startsWith("Pandangan belakang"))?.src || product.localViews[color[0]][2]?.src
+      : banner?.backImage || (hasStudioBack ? studio + "-back-flat.webp?v=2" : photo(product, color, "6-mobile"));
     const frontViewClass = banner?.detailImage ? "hero-angle-upload" : "hero-angle-packshot";
     const backViewClass = banner?.backImage ? "hero-angle-upload" : hasStudioBack ? "" : "hero-angle-model-back";
 
@@ -283,11 +315,11 @@ function setupHero() {
         <p class="hero-deal">${htmlText(banner?.offerText || offer.label)}</p>
         <div class="hero-pricing">${offerPriceMarkup(offer)}</div>
         ${offer.shipping === 0 ? '<p class="hero-shipping">Free shipping</p>' : ""}
-        <a class="button primary" href="${detailsUrl(product, color)}?bundle">${htmlText(banner?.buttonText || "Shop this offer")}</a>
+        <a class="button primary" href="${detailsUrl(product, color)}${malaysia ? "" : "?bundle"}">${htmlText(malaysia ? "Lihat produk" : banner?.buttonText || "Shop this offer")}</a>
       </div>
       <div class="hero-visual">
         <div class="hero-photo">
-          <img src="${htmlText(main)}" ${banner?.mainImage ? "" : `srcset="${studio}-editorial-small.webp 520w, ${studio}-editorial.webp 820w"`}
+          <img src="${htmlText(main)}" ${banner?.mainImage || product.marketGallery ? "" : `srcset="${studio}-editorial-small.webp 520w, ${studio}-editorial.webp 820w"`}
             sizes="(max-width: 540px) 75vw, 38vw" width="820" height="1025" loading="lazy"
             alt="Model wearing the ${product.name} in ${color[1]}" data-photo-fallback="${studio}-front.webp">
         </div>
@@ -295,11 +327,11 @@ function setupHero() {
           <div class="hero-angles" role="group" aria-label="Front and back product views">
             <figure class="hero-angle ${frontViewClass}">
               <div class="hero-angle-media"><img src="${htmlText(frontPhoto)}" loading="lazy" alt="${htmlText("Front view of " + title)}"></div>
-              <figcaption>Front</figcaption>
+              <figcaption>${malaysia ? "Hadapan" : "Front"}</figcaption>
             </figure>
             <figure class="hero-angle ${backViewClass}">
               <div class="hero-angle-media"><img src="${htmlText(backPhoto)}" loading="lazy" alt="${htmlText("Back view of " + title)}"></div>
-              <figcaption>Back</figcaption>
+              <figcaption>${malaysia ? "Sisi / belakang" : "Back"}</figcaption>
             </figure>
           </div>
           ${heroColourPalette(product, banner?.colourPaletteImage)}
@@ -325,7 +357,7 @@ function setupHero() {
     const interacting = carousel.contains(document.activeElement)
       || (finePointer.matches && viewport.matches(":hover"));
     if (playing && initialArtReady && visible && !document.hidden && !interacting) {
-      const seconds = firstVisit ? timing?.firstSeconds ?? 2 : timing?.intervalSeconds ?? 2;
+      const seconds = malaysia ? 8 : firstVisit ? timing?.firstSeconds ?? 2 : timing?.intervalSeconds ?? 2;
       timer = setTimeout(() => activate(current + 1), seconds * 1000);
     }
   }
@@ -348,7 +380,7 @@ function setupHero() {
       slides[(current + offset + slides.length) % slides.length].querySelectorAll("img").forEach((image) => { image.loading = "eager"; });
     }
     if (wraps && !initial && !reducedMotion.matches) {
-      track.animate([{ opacity: 0.38 }, { opacity: 1 }], { duration: 340, easing: "ease-out" });
+      track.animate([{ opacity: 0.38 }, { opacity: 1 }], { duration: malaysia ? 650 : 340, easing: "ease-out" });
     }
     if (announce) {
       const product = catalog[current - 1];
@@ -516,6 +548,7 @@ function detailDescription(product) {
 function renderDetail(product, routeColor, showBundle) {
   const firstColor = product.colors.find((entry) => entry[0] === routeColor) || product.colors[0];
   let color = firstColor;
+  let galleryViews = product.localViews?.[color[0]] ?? views;
   let shot = 0;
   const bestOffer = product.offers.reduce((best, offer, index) =>
     offer.price / (offer.qty ?? packSizes[product.id][index]) < product.offers[best].price / (product.offers[best].qty ?? packSizes[product.id][best]) ? index : best, 0);
@@ -539,8 +572,9 @@ function renderDetail(product, routeColor, showBundle) {
             <button type="button" data-gallery-step="1" aria-label="Next photo">›</button>
           </div>
         </div>
+        ${malaysia ? '<p class="section-note" data-gallery-caption></p>' : ""}
         <div class="thumbnail-grid" role="group" aria-label="Product views">
-          ${views.map((view, index) => `<button type="button" data-shot="${index}" aria-pressed="${index === 0}"><img width="65" height="87" alt="${view.label}"></button>`).join("")}
+          ${galleryViews.map((view, index) => `<button type="button" data-shot="${index}" aria-pressed="${index === 0}"><img width="65" height="87" alt="${view.label}"></button>`).join("")}
         </div>
         <div class="gallery-colours">
           <p class="detail-label">Photo colour <strong id="color-name">${color[1]}</strong></p>
@@ -550,10 +584,20 @@ function renderDetail(product, routeColor, showBundle) {
       <div class="detail-info">
         <p class="eyebrow">${product.code}</p>
         <h1 tabindex="-1">${product.name}</h1>
-        <p class="description">${product.description}</p>
+        ${product.description ? `<p class="description">${product.description}</p>` : ""}
+        ${product.marketInStock === false ? "<p>Stok habis</p>" : ""}
         <form id="offer-form">
           <p class="detail-price" aria-live="polite"></p>
-          <fieldset class="offer-options"><legend>Choose your bundle</legend>
+          ${malaysia ? `<fieldset class="offer-options my-variant-options"><legend>Pilih warna dan saiz</legend>
+            <div class="piece-choice">
+              <div class="piece-option-row"><span class="piece-option-label">Warna</span>
+                <div class="piece-options-group" role="group" aria-label="Warna" data-market-colors>${product.colors.map(([key, label, hex]) => `<label class="piece-pill colour-pill"><input type="radio" name="market-color" value="${htmlText(key)}"><span><i aria-hidden="true" style="--piece-colour:${hex}"></i>${htmlText(label)}</span></label>`).join("")}</div>
+              </div>
+              <div class="piece-option-row"><span class="piece-option-label">Saiz</span>
+                <div class="piece-options-group" role="group" aria-label="Saiz" data-market-sizes></div>
+              </div>
+            </div>
+          </fieldset>` : `<fieldset class="offer-options"><legend>Choose your bundle</legend>
             ${product.offers.map((offer, index) => {
               const paid = offer.paid ?? paidSizes[product.id][index];
               const total = offer.qty ?? packSizes[product.id][index];
@@ -574,10 +618,10 @@ function renderDetail(product, routeColor, showBundle) {
                 ${index === bestOffer && product.offers.length > 1 ? '<span class="offer-best">Best value</span>' : ""}
               </label>`;
             }).join("")}
-          </fieldset>
+          </fieldset>`}
           ${product.giftNote ? `<p class="offer-gift-note">${htmlText(product.giftNote)}</p>` : ""}
           <div id="piece-options" class="piece-options"></div>
-          <p class="purchase-fit-note">Check the size guide for each bra before ordering. ${policyLink}</p>
+          ${malaysia ? "" : `<p class="purchase-fit-note">Check the size guide for each bra before ordering. ${policyLink}</p>`}
           <p class="purchase-message checkout-note" role="status"></p>
           <div class="detail-actions">
             <div class="pack-quantity" role="group" aria-label="Number of packs">
@@ -590,7 +634,12 @@ function renderDetail(product, routeColor, showBundle) {
             <p class="checkout-note detail-shipping"></p>
           </div>
         </form>
-        <div class="detail-services">
+        ${malaysia ? `<div class="detail-accordions">
+          <details open><summary>Butiran produk</summary><p>${htmlText(product.overview)}</p>
+            <dl><dt>Kod model</dt><dd>${product.code}</dd><dt>Saiz dalam stok</dt><dd>${product.sizes.map(htmlText).join(", ")}</dd></dl>
+          </details>
+          <details open><summary>Ulasan pelanggan</summary><p>Belum ada ulasan pelanggan untuk produk ini.</p></details>
+        </div>` : `<div class="detail-services">
           <button type="button" data-product-section="policy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>Cash on delivery</button>
           <button type="button" data-product-section="policy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7a8 8 0 1 1 0 10M4 3v5h5"/></svg>Returns &amp; exchanges</button>
           <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 3 7v10l9 4 9-4V7l-9-4Zm0 18V11m-9-4 9 4 9-4M7 5l9 4"/></svg>Discreet packaging</span>
@@ -611,35 +660,37 @@ function renderDetail(product, routeColor, showBundle) {
             </ul>
             ${product.shippingAndReturns ? "" : '<a href="/policy/shipping">Shipping &amp; payment</a>'}
           </details>
-        </div>
-        <button type="button" class="text-button detail-feedback-link" data-jump-feedback>See sample ratings &amp; comments</button>
+        </div>`}
+        ${malaysia ? "" : `<button type="button" class="text-button detail-feedback-link" data-jump-feedback>See sample ratings &amp; comments</button>`}
       </div>
     </div>
-    ${feedbackMarkup(product)}`;
+    ${malaysia ? "" : feedbackMarkup(product)}`;
 
   const galleryImage = detail.querySelector("#gallery-image");
-  const galleryButtons = [...detail.querySelectorAll("[data-shot]")];
+  const thumbnails = detail.querySelector(".thumbnail-grid");
+  let galleryButtons = [...thumbnails.querySelectorAll("[data-shot]")];
   const slideshow = setupGalleryRotation(detail.querySelector(".gallery"), (step) => {
-    shot = (shot + step + views.length) % views.length;
+    shot = (shot + step + galleryViews.length) % galleryViews.length;
     updateGallery(step);
   });
-  detail.querySelector("[data-jump-feedback]").addEventListener("click", () => {
+  detail.querySelector("[data-jump-feedback]")?.addEventListener("click", () => {
     detail.querySelector(".product-feedback").scrollIntoView({ block: "start" });
   });
   const colourButtons = [...detail.querySelectorAll("[data-color]")];
-  const gallerySources = ({ number }) => [
+  const gallerySources = ({ src, number }) => src ? [src, ""] : [
     photo(product, color, number),
     photo(product, color, number + "-mobile") + " 520w, " + photo(product, color, number) + " 885w",
   ];
   function updateGallery(direction = 0) {
-    const view = views[shot];
+    const view = galleryViews[shot];
+    if (malaysia) detail.querySelector("[data-gallery-caption]").textContent = view.label;
     smoothImage(
       galleryImage, ...gallerySources(view),
-      product.name + " in " + color[1] + " · " + view.label,
+      product.name + (product.marketGallery ? "" : " in " + color[1]) + " · " + view.label,
       { direction, duration: 580, easing: "ease-in-out" },
     );
     if (!reducedMotion.matches) {
-      const [src, srcset] = gallerySources(views[(shot + 1) % views.length]);
+      const [src, srcset] = gallerySources(galleryViews[(shot + 1) % galleryViews.length]);
       const next = new Image();
       next.fetchPriority = "low";
       next.sizes = galleryImage.sizes;
@@ -647,29 +698,53 @@ function renderDetail(product, routeColor, showBundle) {
       next.src = src;
     }
     galleryButtons.forEach((button, index) => {
-      smoothImage(button.firstElementChild, photo(product, color, views[index].number + "-thumb"));
+      smoothImage(button.firstElementChild, galleryViews[index].src ?? photo(product, color, galleryViews[index].number + "-thumb"));
       button.setAttribute("aria-pressed", index === shot);
     });
   }
-  galleryButtons.forEach((button, index) => button.addEventListener("click", () => {
+  thumbnails.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-shot]");
+    if (!button) return;
     slideshow.pause();
+    const index = Number(button.dataset.shot);
     const direction = Math.sign(index - shot);
     shot = index;
     updateGallery(direction);
-  }));
+  });
   function setPhotoColour(colour) {
+    if (color === colour) return;
     slideshow.pause();
     color = colour;
+    if (product.localViews) {
+      galleryViews = product.localViews[color[0]];
+      shot = 0;
+      thumbnails.innerHTML = galleryViews.map((view, index) =>
+        `<button type="button" data-shot="${index}"><img width="65" height="87" alt="${htmlText(view.label)}"></button>`).join("");
+      galleryButtons = [...thumbnails.querySelectorAll("[data-shot]")];
+    }
     detail.querySelector("#color-name").textContent = color[1];
     colourButtons.forEach((entry) => entry.setAttribute("aria-pressed", entry.dataset.color === color[0]));
     history.replaceState(null, "", detailsUrl(product, color) + (showBundle ? "?bundle" : ""));
     updateGallery();
   }
-  colourButtons.forEach((button, index) => button.addEventListener("click", () => setPhotoColour(product.colors[index])));
-  configurePurchase(product, detail.querySelector("form"), () => color, (key) => {
-    const matchingPhoto = product.colors.find((entry) => matchingColour(entry[0], [{ color: key }]) === key);
-    if (matchingPhoto && matchingPhoto !== color) setPhotoColour(matchingPhoto);
-  });
+  const form = detail.querySelector("form");
+  let selectMarketColor;
+  if (malaysia) {
+    selectMarketColor = configureMalaysiaPurchase(product, form, color, (key) => {
+      const match = product.colors.find(([colorKey]) => colorKey === key);
+      if (match) setPhotoColour(match);
+    });
+  } else {
+    configurePurchase(product, form, () => color, (key) => {
+      const match = product.colors.find((entry) => matchingColour(entry[0], [{ color: key }]) === key);
+      if (match) setPhotoColour(match);
+    });
+  }
+  colourButtons.forEach((button, index) => button.addEventListener("click", () => {
+    const choice = product.colors[index];
+    setPhotoColour(choice);
+    selectMarketColor?.(choice[0]);
+  }));
   updateGallery();
   setupFeedback(product);
   return slideshow.dispose;
@@ -695,17 +770,18 @@ function renderBag() {
     const product = catalog.find((entry) => entry.code === live?.code);
     const offer = live?.offers.find((entry) => entry.id === item.offerId);
     const pieces = Array.isArray(item.variantIds) ? item.variantIds.map((id) => live?.variants.find((entry) => entry.id === id)).filter(Boolean) : [];
-    const firstColour = product?.colors.find((color) => matchingColour(color[0], pieces) === pieces[0]?.color) ?? product?.colors[0];
+    const firstColour = product?.colors.find((color) => malaysia ? color[0] === pieces[0]?.colorKey : matchingColour(color[0], pieces) === pieces[0]?.color) ?? product?.colors[0];
+    const unitPrice = malaysia ? pieces[0]?.price : offer?.price ?? live?.price;
     return `<li>
       ${product && firstColour ? `<img src="${photo(product, firstColour, "card")}" alt="" width="66" height="84">` : ""}
       <div><strong>${product?.name ?? "Saved item"}</strong>
         ${pieces.map((piece, unit) => `<small>Bra ${unit + 1} · ${htmlText(piece.colorName)} · ${htmlText(piece.size)}</small>`).join("")}
         ${offer?.gift ? `<small>${htmlText(offer.gift)}</small>` : ""}
-        <small>${item.count} pack(s)${live ? " · " + money((offer?.price ?? live.price) * item.count) : ""}</small>
+        <small>${item.count} ${malaysia ? "helai" : "pack(s)"}${unitPrice != null ? " · " + money(unitPrice * item.count) : ""}</small>
         <button class="text-button" type="button" data-remove="${index}">Remove</button>
       </div>
     </li>`;
-  }).join("")}</ul><div class="bag-actions"><a class="button outline" href="/cart">View bag</a>${checkoutAvailable ? '<a class="button primary" href="/checkout">Checkout</a>' : '<p>Checkout is temporarily unavailable.</p>'}</div>`;
+  }).join("")}</ul><div class="bag-actions">${malaysia ? malaysiaCheckoutMarkup(lines) : `<a class="button outline" href="/cart">View bag</a>${checkoutAvailable ? '<a class="button primary" href="/checkout">Checkout</a>' : '<p>Checkout is temporarily unavailable.</p>'}`}</div>`;
 }
 
 function openDialog(name) {
@@ -747,7 +823,13 @@ document.addEventListener("click", (event) => {
   const color = product.colors.find((entry) => entry[0] === button.dataset.color);
   activeCardColors.set(product.id, color[0]);
   for (const match of document.querySelectorAll(`.product-card[data-id="${product.id}"]`)) {
-    smoothImage(match.querySelector("img.card-packshot:not([data-outgoing-image])"), photo(product, color, "card"));
+    smoothImage(match.querySelector("img.card-packshot:not([data-outgoing-image])"), cardPackshot(product, color));
+    if (product.marketVariants) {
+      const sizes = cardSizes(product, color);
+      const list = match.querySelector(".card-sizes");
+      list.hidden = sizes.length === 0;
+      list.innerHTML = sizes.map((size) => `<li>${htmlText(size)}</li>`).join("");
+    }
     smoothImage(match.querySelector("img.card-model:not([data-outgoing-image])"), cardModelPhoto(product, color, match.dataset.studioPose));
     match.querySelector(".product-image").setAttribute("aria-label", product.name + " in " + color[1]);
     match.querySelectorAll("[data-card-link]").forEach((link) => { link.href = cardUrl(product, color, match.dataset.mode); });
