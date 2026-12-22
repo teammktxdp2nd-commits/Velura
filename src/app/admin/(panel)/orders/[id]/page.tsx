@@ -1,3 +1,4 @@
+import { LANG_LABELS, type Lang } from "@/lib/i18n/dict";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { and, desc, eq, ne, or } from "drizzle-orm";
@@ -241,7 +242,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
               <dt className="text-mocha">Referrer</dt>
               <dd className="break-all">{o.referrer || "–"}</dd>
               <dt className="text-mocha">{t.order.langField}</dt>
-              <dd>{o.lang === "tl" ? "Tagalog" : "English"}</dd>
+              <dd>{LANG_LABELS[o.lang as Lang] ?? LANG_LABELS.en}</dd>
               <dt className="text-mocha">IP</dt>
               <dd>{o.ip || "–"}</dd>
             </dl>

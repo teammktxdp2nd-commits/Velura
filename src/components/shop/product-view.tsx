@@ -162,7 +162,7 @@ export function ProductView({ d, bundle }: { d: ProductDetail; bundle?: number }
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-[15px] font-semibold">
-                            {o.id ? o.label || `${o.qty} pcs` : lang === "tl" ? "1 piraso" : "1 piece"}
+                            {o.id ? o.label || `${o.qty} pcs` : lang === "tl" ? "1 piraso" : lang === "ms" ? "1 helai" : "1 piece"}
                           </span>
                           <span className="mt-0.5 block text-xs text-mocha">
                             {o.qty > 1 && f(t.product.perPiece, { price: money(Math.round(o.price / o.qty)) })}
@@ -195,7 +195,7 @@ export function ProductView({ d, bundle }: { d: ProductDetail; bundle?: number }
             <div className="mt-6 space-y-4">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-semibold">{opt.qty > 1
-                  ? (lang === "tl" ? "Piliin ang kulay at size ng bawat bra" : "Choose the colour and size of each bra")
+                  ? (lang === "tl" ? "Piliin ang kulay at size ng bawat bra" : lang === "ms" ? "Pilih warna dan saiz setiap bra" : "Choose the colour and size of each bra")
                   : `${t.product.color} & ${t.product.size}`}</p>
                 <button onClick={() => setSizeOpen(true)} className="inline-flex items-center gap-1.5 text-sm font-medium text-cocoa underline underline-offset-4">
                   <Ruler className="size-4" /> {t.product.sizeGuide}
@@ -259,7 +259,7 @@ export function ProductView({ d, bundle }: { d: ProductDetail; bundle?: number }
 
             <div className="velura-fit-note">
               <Ruler size={18} aria-hidden />
-              <p>{lang === "tl" ? "Suriin muna ang size guide at piliin ang size ng bawat bra. Basahin ang patakaran sa palit at balik bago mag-order." : "Check the size guide and choose a size for each bra. Read the exchange policy before ordering."}{" "}
+              <p>{lang === "tl" ? "Suriin muna ang size guide at piliin ang size ng bawat bra. Basahin ang patakaran sa palit at balik bago mag-order." : lang === "ms" ? "Semak panduan saiz dan pilih saiz untuk setiap bra. Baca dasar pertukaran sebelum membuat pesanan." : "Check the size guide and choose a size for each bra. Read the exchange policy before ordering."}{" "}
                 <Link href="/policy/returns" className="font-semibold underline underline-offset-2">{t.footer.returns}</Link>
               </p>
             </div>

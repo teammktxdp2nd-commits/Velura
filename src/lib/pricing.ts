@@ -113,12 +113,12 @@ export async function quoteCart(lines: CartLine[], lang: Lang, couponCode?: stri
     const [c] = await db.select().from(schema.coupons).where(eq(schema.coupons.code, code)).limit(1);
     const now = new Date();
     let message = "";
-    if (!c || !c.active) message = lang === "tl" ? "Hindi valid ang code" : "Invalid code";
-    else if (c.startsAt && c.startsAt > now) message = lang === "tl" ? "Hindi pa puwedeng gamitin ang code" : "Code is not active yet";
-    else if (c.endsAt && c.endsAt < now) message = lang === "tl" ? "Expired na ang code" : "Code has expired";
-    else if (c.usageLimit > 0 && c.used >= c.usageLimit) message = lang === "tl" ? "Naubos na ang code" : "Code is fully used";
+    if (!c || !c.active) message = lang === "tl" ? "Hindi valid ang code" : lang === "ms" ? "Kod tidak sah" : "Invalid code";
+    else if (c.startsAt && c.startsAt > now) message = lang === "tl" ? "Hindi pa puwedeng gamitin ang code" : lang === "ms" ? "Kod belum aktif" : "Code is not active yet";
+    else if (c.endsAt && c.endsAt < now) message = lang === "tl" ? "Expired na ang code" : lang === "ms" ? "Kod telah tamat tempoh" : "Code has expired";
+    else if (c.usageLimit > 0 && c.used >= c.usageLimit) message = lang === "tl" ? "Naubos na ang code" : lang === "ms" ? "Had penggunaan kod telah dicapai" : "Code is fully used";
     else if (subtotal < c.minSubtotal)
-      message = lang === "tl" ? `Minimum na ${peso(c.minSubtotal)}` : `Minimum order ${peso(c.minSubtotal)}`;
+      message = lang === "tl" ? `Minimum na ${peso(c.minSubtotal)}` : lang === "ms" ? `Pesanan minimum ${peso(c.minSubtotal)}` : `Minimum order ${peso(c.minSubtotal)}`;
     if (c && !message) {
       if (c.type === "percent") {
         discount = Math.floor((subtotal * c.value) / 100);
@@ -153,9 +153,9 @@ export async function quoteCart(lines: CartLine[], lang: Lang, couponCode?: stri
 export function describeLineError(err: string | undefined, lang: Lang) {
   if (!err) return "";
   const tl = lang === "tl";
-  if (err === "stock") return tl ? "Kulang ang stock para sa napili" : "Not enough stock for this selection";
+  if (err === "stock") return tl ? "Kulang ang stock para sa napili" : lang === "ms" ? "Stok tidak mencukupi untuk pilihan ini" : "Not enough stock for this selection";
   if (err === "incomplete") return DICTS[lang].product.selectAll;
-  return tl ? "Hindi na available ang item na ito" : "This item is no longer available";
+  return tl ? "Hindi na available ang item na ito" : lang === "ms" ? "Item ini tidak lagi tersedia" : "This item is no longer available";
 }
 
 export { fmt };

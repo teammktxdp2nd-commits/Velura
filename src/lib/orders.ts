@@ -6,7 +6,7 @@ import type { OrderStatus } from "@/db/schema";
 import { quoteCart } from "./pricing";
 import { getSettings } from "./settings";
 import { normalizePhone } from "./format";
-import type { Lang } from "./i18n/dict";
+import { LANGS, type Lang } from "./i18n/dict";
 import type { CartLine } from "./cart-types";
 
 export const STATUS_LABELS_VI: Record<OrderStatus, string> = {
@@ -48,7 +48,7 @@ export const checkoutSchema = z.object({
   paymentMethod: z.enum(["cod", "gcash", "bank"]),
   discreet: z.boolean().optional(),
   coupon: z.string().trim().max(40).optional().or(z.literal("")),
-  lang: z.enum(["en", "tl"]),
+  lang: z.enum(LANGS),
   lines: z
     .array(
       z.object({
@@ -183,7 +183,7 @@ export async function createOrder(input: CheckoutInput, meta: { ip: string }) {
   const phone = normalizePhone(input.phone);
   if (!phone) return { ok: false as const, error: "phone" };
   const settings = await getSettings();
-  const lang = input.lang as Lang;
+  const lang = input.lang;
   const quote = await quoteCart(input.lines as CartLine[], lang, input.coupon || null);
   if (!quote.valid) return { ok: false as const, error: "cart", quote };
   if (!settings.codEnabled && input.paymentMethod === "cod") return { ok: false as const, error: "payment" };

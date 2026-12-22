@@ -13,14 +13,14 @@ export default async function SizeGuidePage() {
     <div className="container-v max-w-3xl pb-10 pt-12">
       <h1 className="h-display text-4xl sm:text-5xl">{t.nav.sizeGuide}</h1>
       <div className="mt-6 rounded-2xl bg-sand p-5 text-[15px] leading-relaxed text-cocoa">
-        <p className="font-semibold text-espresso">{tl ? "Paano pumili ng size" : "How to choose your size"}</p>
+        <p className="font-semibold text-espresso">{tl ? "Paano pumili ng size" : lang === "ms" ? "Cara memilih saiz anda" : "How to choose your size"}</p>
         <ol className="mt-2 list-decimal space-y-1 pl-5">
-          <li>{tl ? "Timbangin ang sarili at hanapin ang size sa table ng produkto." : "Check your weight and find the matching size in the product's table."}</li>
+          <li>{tl ? "Timbangin ang sarili at hanapin ang size sa table ng produkto." : lang === "ms" ? "Semak berat anda dan cari saiz yang sepadan dalam jadual produk." : "Check your weight and find the matching size in the product's table."}</li>
           <li>{t.product.sizeTip}</li>
           <li>
-            {tl ? "Hindi kasya? May " : "Doesn't fit? You can "}
+            {tl ? "Hindi kasya? May " : lang === "ms" ? "Tidak muat? Anda boleh " : "Doesn't fit? You can "}
             <Link href="/policy/returns" className="underline">
-              {tl ? "palit at balik" : "exchange or return it"}
+              {tl ? "palit at balik" : lang === "ms" ? "menukar atau memulangkannya" : "exchange or return it"}
             </Link>
             .
           </li>

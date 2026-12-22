@@ -41,14 +41,15 @@ export function AnnouncementBar() {
 }
 
 export function LangSwitch({ compact = false }: { compact?: boolean }) {
-  const { lang, switchLang } = useShop();
+  const { lang, switchLang, t } = useShop();
   return (
-    <div className="inline-flex rounded-full border border-line bg-white p-0.5 text-xs font-semibold" role="group" aria-label="Language">
+    <div className="inline-flex rounded-full border border-line bg-white p-0.5 text-xs font-semibold" role="group" aria-label={t.nav.language}>
       {LANGS.map((l) => (
         <button
           key={l}
           onClick={() => switchLang(l)}
           aria-pressed={lang === l}
+          aria-label={LANG_LABELS[l]}
           className={`rounded-full px-2.5 py-1 transition ${lang === l ? "bg-espresso text-cream" : "text-cocoa hover:text-espresso"}`}
         >
           {compact ? l.toUpperCase() : LANG_LABELS[l]}

@@ -27,12 +27,12 @@ export function CartPageContent() {
               const line = byKey.get(saved.key);
               return line ? <CartLineView key={saved.key} line={line} /> : (
                 <div key={saved.key} className="flex items-center justify-between gap-2 py-4">
-                  <p>{lang === "tl" ? "Hindi na available ang item na ito." : "This item is no longer available."}</p>
+                  <p>{lang === "tl" ? "Hindi na available ang item na ito." : lang === "ms" ? "Item ini tidak lagi tersedia." : "This item is no longer available."}</p>
                   <button className="btn-outline" type="button" onClick={() => cart.remove(saved.key)}>{t.cart.remove}</button>
                 </div>
               );
             }) : <p className="py-5 text-sm" role="status">{failed
-              ? (lang === "tl" ? "Hindi na-update ang bag. I-reload ang page." : "Could not refresh your bag. Reload the page to try again.")
+              ? (lang === "tl" ? "Hindi na-update ang bag. I-reload ang page." : lang === "ms" ? "Troli anda tidak dapat dikemas kini. Muat semula halaman untuk mencuba lagi." : "Could not refresh your bag. Reload the page to try again.")
               : t.common.loading}</p>}
           </div>
           <aside className="card self-start p-5">
