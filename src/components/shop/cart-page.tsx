@@ -10,7 +10,7 @@ export function CartPageContent() {
   const cart = useCart();
   const { quote, loading, failed } = useQuote();
   const byKey = new Map(quote?.lines.map((line) => [line.key, line]));
-  const back = "/storefront/index.html#collection";
+  const back = lang === "ms" ? "/shop" : "/storefront/index.html#collection";
   return (
     <div className="container-v mx-auto max-w-6xl py-9 lg:py-14">
       <h1 className="h-display mb-6 text-4xl sm:text-5xl">{t.cart.title} <span className="text-base text-mocha">({cart.count})</span></h1>
