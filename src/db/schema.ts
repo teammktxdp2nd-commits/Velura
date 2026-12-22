@@ -69,6 +69,16 @@ export const products = pgTable(
   (t) => [index("products_category_idx").on(t.categoryId)],
 );
 
+/** Malaysia display catalog. Prices are stored in sen. */
+export const malaysiaProducts = pgTable("malaysia_products", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  description: text("description").notNull().default(""),
+  image: text("image").notNull().default(""),
+  priceSen: integer("price_sen").notNull(),
+  active: boolean("active").notNull().default(true),
+});
+
 export const colors = pgTable("colors", {
   id: serial("id").primaryKey(),
   /** Key as used in POS, e.g. BLACK */

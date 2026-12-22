@@ -30,6 +30,7 @@ export default async function ProductsPage() {
   return (
     <div>
       <PageHeader title={t.products.title}>
+        <Link href="/admin/products/malaysia" className="btn-outline px-3 py-2 text-sm">Malaysia · RM</Link>
         <Link href="/admin/products/colors" className="btn-ghost px-3 py-2 text-sm">
           <Palette className="size-4" /> {t.products.colors}
         </Link>

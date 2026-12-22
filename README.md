@@ -22,10 +22,16 @@ Chạy trong thư mục Velura đang dùng có `package.json` và thư mục `.g
    git pull --ff-only origin main
    ```
 
-3. Chạy `npm run build -- --webpack` rồi khởi động Velura bằng lệnh hiện tại, trên cổng đang nối với Cloudflare Tunnel. Với gói Mac, chạy `bash ./MO_VELURA_MAC.command` từ thư mục cha sau khi build xong.
+3. Chạy `npm run db:migrate` để thêm bảng danh mục Malaysia vào cơ sở dữ liệu hiện có. Sau đó chạy `npm run build -- --webpack` rồi khởi động Velura bằng lệnh hiện tại, trên cổng đang nối với Cloudflare Tunnel. Với gói Mac, chạy `bash ./MO_VELURA_MAC.command` từ thư mục cha sau khi build xong.
 4. Mở tên miền để kiểm tra banner và video. Trong admin, mở **Cài đặt → Chỉnh giao diện trang bán hàng** và kiểm tra các đơn đã có.
 
 Bản cập nhật giao diện này dùng dữ liệu và cấu hình đang có. Các lệnh khởi tạo dữ liệu dành cho lần cài mới.
+
+## Cửa hàng Malaysia
+
+- Khách chọn **MY** ở góc phải để mở `/my`. Nút **PH** quay về Philippines. Website ghi nhớ lựa chọn quốc gia.
+- Để tự chuyển khách tại Malaysia từ trang chủ sang `/my`, bật **IP Geolocation** trong Cloudflare để máy chủ nhận header `CF-IPCountry`. Khách đã chọn quốc gia được giữ theo lựa chọn đó.
+- Quản lý danh mục trong **Admin → Sản phẩm → Malaysia · RM**. Nhập giá trực tiếp bằng RM. Danh mục ban đầu trống và chỉ dùng để giới thiệu sản phẩm.
 
 ## File bí mật `.env.local` (không bao giờ đưa lên GitHub)
 
