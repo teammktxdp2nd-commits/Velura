@@ -58,6 +58,7 @@ h1, h2, h3, p { margin: 0; }
 .header-actions { justify-self: end; gap: 10px; }
 .icon-button, .close { color: var(--plum); border: 0; background: none; }
 .icon-button { min-width: 42px; min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 6px; }
+.header-actions .country-switch { min-width: 34px; font-size: 12px; font-weight: 700; }
 .icon-button svg { width: 23px; height: 23px; }
 .bag-icon span { min-width: 19px; min-height: 19px; text-align: center; border-radius: 20px; padding: 0 4px; color: var(--plum); background: var(--rosewash); font-size: .75rem; font-weight: 700; }
 .button { min-height: 48px; padding: 12px 21px; display: inline-flex; justify-content: center; align-items: center; border: 1px solid var(--plum); border-radius: 0; font-size: .9rem; font-weight: 700; text-align: center; }

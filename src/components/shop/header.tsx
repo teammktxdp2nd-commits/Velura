@@ -118,6 +118,9 @@ export function Header({ categories }: { categories: { slug: string; label: stri
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <form action="/market/my" method="post">
+              <button type="submit" aria-label="Switch country to Malaysia" className="rounded-full border border-line px-2 py-1 text-xs font-semibold hover:bg-sand">MY</button>
+            </form>
             <div className="hidden sm:block">
               <LangSwitch compact />
             </div>

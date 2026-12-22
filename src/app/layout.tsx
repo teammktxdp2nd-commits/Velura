@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
+import { MALAYSIA_PATH_HEADER } from "@/lib/market";
 import { getLang } from "@/lib/i18n/server";
 import { getSettings } from "@/lib/settings";
 import "./velura-fonts.css";
@@ -22,7 +24,7 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const lang = await getLang();
+  const lang = (await headers()).get(MALAYSIA_PATH_HEADER) === "1" ? "ms" : await getLang();
   return (
     // Browser translate (e.g. Chrome → Vietnamese) rewrites lang/class on <html>; don't flag that as an error.
     <html data-scroll-behavior="smooth" lang={lang === "tl" ? "fil" : lang} suppressHydrationWarning>
