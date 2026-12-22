@@ -14,12 +14,12 @@ export function LineErrorText({ error }: { error?: string }) {
     error === "stock"
       ? lang === "tl"
         ? "Kulang ang stock para sa napili"
-        : "Not enough stock for this selection"
+        : lang === "ms" ? "Stok tidak mencukupi untuk pilihan ini" : "Not enough stock for this selection"
       : error === "incomplete"
         ? t.product.selectAll
         : lang === "tl"
           ? "Hindi na available ang item na ito"
-          : "This item is no longer available";
+          : lang === "ms" ? "Item ini tidak lagi tersedia" : "This item is no longer available";
   return <p className="mt-1 text-xs font-medium text-sale">{msg}</p>;
 }
 

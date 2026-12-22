@@ -118,7 +118,7 @@ export function CheckoutForm({ provinces }: { provinces: string[] }) {
     setSubmitting(false);
     const map: Record<string, keyof Fields> = { name: "name", phone: "phone", province: "province", city: "city", barangay: "barangay", address: "address" };
     if (map[r.error]) setErrors({ [map[r.error]]: t.checkout.errors[r.error === "address" ? "street" : (r.error as "name")] });
-    else setErrors({ form: r.error === "cart" ? t.cart.title + ": " + (lang === "tl" ? "may item na hindi available" : "some items are unavailable") : t.checkout.errors.generic });
+    else setErrors({ form: r.error === "cart" ? t.cart.title + ": " + (lang === "tl" ? "may item na hindi available" : lang === "ms" ? "sesetengah item tidak tersedia" : "some items are unavailable") : t.checkout.errors.generic });
   };
 
   if (cart.ready && !cart.lines.length) {

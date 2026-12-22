@@ -20,7 +20,7 @@ export async function getPromo(lang: Lang): Promise<PromoView | null> {
   if (live.endsAt)
     notes.push(
       fmt(t.home.promoUntil, {
-        date: live.endsAt.toLocaleDateString(lang === "tl" ? "fil-PH" : "en-PH", { day: "numeric", month: "short", timeZone: "Asia/Manila" }),
+        date: live.endsAt.toLocaleDateString(lang === "tl" ? "fil-PH" : lang === "ms" ? "ms-MY" : "en-PH", { day: "numeric", month: "short", timeZone: "Asia/Manila" }),
       }),
     );
   return { code: live.code, title: pick(settings.promo.title, lang), text: pick(settings.promo.text, lang), headline, notes };

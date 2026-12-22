@@ -25,7 +25,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const lang = await getLang();
   return (
     // Browser translate (e.g. Chrome → Vietnamese) rewrites lang/class on <html>; don't flag that as an error.
-    <html data-scroll-behavior="smooth" lang={lang === "tl" ? "fil" : "en"} suppressHydrationWarning>
+    <html data-scroll-behavior="smooth" lang={lang === "tl" ? "fil" : lang} suppressHydrationWarning>
       <body className="min-h-dvh">{children}</body>
     </html>
   );

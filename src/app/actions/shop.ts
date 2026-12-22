@@ -53,7 +53,7 @@ const draftSchema = z.object({
   province: z.string().max(80).optional(),
   city: z.string().max(80).optional(),
   lines: checkoutSchema.shape.lines,
-  lang: z.enum(["en", "tl"]),
+  lang: z.enum(LANGS),
 });
 
 /** Saves an abandoned checkout once the customer has typed a valid phone number. */
