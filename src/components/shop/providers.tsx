@@ -63,9 +63,10 @@ export function ShopProviders({
   const switchLang = useCallback(
     async (l: Lang) => {
       await setLanguage(l);
-      router.refresh();
+      if (lang === "ms" || l === "ms") window.location.reload();
+      else router.refresh();
     },
-    [router],
+    [lang, router],
   );
   const shop = useMemo<ShopCtx>(
     () => ({
