@@ -167,7 +167,7 @@ function renderSaleShelves() {
   const product = find("al62");
   const offer = product.offers.at(-1);
   const title = storefrontAppearance?.motion?.title;
-  document.querySelector("#sale-video-heading").textContent = title || (offer.badge ? offer.badge + " the AL62 bundle" : "The AL62 bundle");
+  document.querySelector("#sale-video-heading").textContent = title || (offer.badge ? offer.badge + " the AL62 bundle" : malaysia ? "AL62" : "The AL62 bundle");
   document.querySelector(".video-offer").innerHTML = `<span class="video-price">${offerPriceMarkup(offer)}</span><span>${htmlText(offer.label)}${offer.shipping === 0 ? " · Free shipping" : ""}</span>`;
 }
 
@@ -290,7 +290,8 @@ function setupSpotlight() {
     rail.innerHTML = positions.map((product, position) =>
       `<div class="spotlight-item ${position === 1 ? "current" : "neighbour"}">${productCard(product, "bundle", "editorial")}</div>`
     ).join("");
-    document.querySelector("#featured-status").textContent = "In the spotlight: " + catalog[index].name;
+    translateMarketCopy(rail);
+    document.querySelector("#featured-status").textContent = (malaysia ? "Gaya pilihan: " : "In the spotlight: ") + catalog[index].name;
   }
 
   for (const button of document.querySelectorAll("[data-feature-step]")) {

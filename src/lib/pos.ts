@@ -52,9 +52,9 @@ function field(v: PosVariation, names: string[]) {
   return ((f?.keyValue || f?.value || "") + "").trim().toUpperCase();
 }
 
-export async function fetchPosProduct(shopId: string, code: string): Promise<PosProduct | null> {
-  const url = `${POS_BASE}/shops/${shopId}/products?api_key=${apiKey()}&search=${encodeURIComponent(code)}&page_size=50`;
-  const res = await fetch(url, { cache: "no-store" });
+export async function fetchPosProduct(shopId: string, code: string, options?: { key: string; signal: AbortSignal }): Promise<PosProduct | null> {
+  const url = `${POS_BASE}/shops/${encodeURIComponent(shopId)}/products?api_key=${encodeURIComponent(options?.key ?? apiKey())}&search=${encodeURIComponent(code)}&page_size=50`;
+  const res = await fetch(url, { cache: "no-store", signal: options?.signal });
   if (!res.ok) throw new Error(`POS trả về lỗi ${res.status}`);
   const json = (await res.json()) as { success: boolean; data: PosProduct[] };
   if (!json.success) throw new Error("POS từ chối yêu cầu (kiểm tra API key)");

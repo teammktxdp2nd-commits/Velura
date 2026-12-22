@@ -33,6 +33,8 @@ Bản cập nhật giao diện này dùng dữ liệu và cấu hình đang có.
 |---|---|
 | `SESSION_SECRET` | Chuỗi ngẫu nhiên để bảo vệ đăng nhập admin |
 | `POS_API_KEY` | Mã API Pancake POS |
+| `POS_MY_SHOP_ID` | ID shop Malaysia trên Pancake POS, dùng giá MYR |
+| `POS_MY_API_KEY` | Khóa POS Malaysia nếu khóa POS hiện có không đọc được shop này |
 | `ADMIN_INITIAL_PASSWORD` | Mật khẩu admin tạo lần đầu |
 | `DATABASE_URL` | Để trống khi chạy trên máy. Khi lên mạng thì điền chuỗi kết nối Supabase |
 

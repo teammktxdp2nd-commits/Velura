@@ -5,8 +5,8 @@ const detail = document.querySelector("#detail");
 const grid = document.querySelector("#product-grid");
 const sort = document.querySelector("#sort");
 const search = document.querySelector("#search");
-const price = new Intl.NumberFormat("en-PH");
-const pesos = (amount) => "₱" + price.format(amount);
+const price = new Intl.NumberFormat(storefrontLocale, malaysia ? { style: "currency", currency: "MYR" } : {});
+const money = (amount) => malaysia ? price.format(amount) : "₱" + price.format(amount);
 const find = (id) => catalog.find((product) => product.id === id);
 const photo = (product, color, shot) => "assets/" + product.id + "/" + color[0] + "/" + shot + ".webp";
 const detailsUrl = (product, color) => "#product/" + product.id + (color ? "/" + color[0] : "");
@@ -95,10 +95,11 @@ function smoothImage(image, src, srcset = "", alt = image.alt, { direction = 0, 
 }
 
 function offerPriceMarkup(offer, saleFirst = false) {
+  if (!Number.isFinite(offer.price)) return malaysia ? "Harga belum tersedia" : "";
   const previous = offer.comparePrice > offer.price
-    ? `<del class="compare-price"><span class="visually-hidden">Regular price </span>${pesos(offer.comparePrice)}</del>`
+    ? `<del class="compare-price"><span class="visually-hidden">Regular price </span>${money(offer.comparePrice)}</del>`
     : "";
-  const current = `<strong class="offer-sale-price">${pesos(offer.price)}</strong>`;
+  const current = `<strong class="offer-sale-price">${money(offer.price)}</strong>`;
   return saleFirst ? current + previous : previous + current;
 }
 
@@ -107,6 +108,7 @@ function saveBag() {
   const { lines } = readPurchaseCart();
   document.querySelector("#bag-count").textContent = lines.reduce((sum, item) => sum + item.count * (item.variantIds?.length ?? 0), 0);
   renderBag();
+  translateMarketCopy(document.querySelector("#bag-contents"));
 }
 
 function swatches(product, selected) {
@@ -123,8 +125,8 @@ function basePrice(product) {
 
 function displayPrice(product) {
   const starting = product.offers[0];
-  if (starting.price === undefined) return "Bundle offer";
-  return product.offers.length > 1 ? "From " + pesos(starting.price) : pesos(starting.price);
+  if (!Number.isFinite(starting.price)) return malaysia ? "Harga belum tersedia" : "Bundle offer";
+  return product.offers.length > 1 ? "From " + money(starting.price) : money(starting.price);
 }
 
 function cardUrl(product, color, mode) {
@@ -182,7 +184,8 @@ function renderProducts() {
     });
   }
   grid.innerHTML = products.map((product) => productCard(product)).join("");
-  document.querySelector("#product-count").textContent = products.length + " styles";
+  translateMarketCopy(grid);
+  document.querySelector("#product-count").textContent = products.length + (malaysia ? " gaya" : " styles");
   for (const control of document.querySelectorAll("button[data-category]")) {
     control.setAttribute("aria-pressed", control.dataset.category === category);
   }
@@ -250,7 +253,7 @@ function setupHero() {
   const timing = storefrontAppearance?.timing;
   const campaign = storefrontAppearance?.campaign ?? {};
   const images = storefrontAppearance?.images;
-  let playing = (timing?.autoplay ?? true) && !reducedMotion.matches;
+  let playing = false;
   let firstVisit = true;
   let initialArtReady = false;
   let visible = false;
@@ -355,7 +358,7 @@ function setupHero() {
   }
 
   function syncAutoplay() {
-    autoplay.textContent = playing ? "Stop automatic slideshow" : "Start automatic slideshow";
+    autoplay.textContent = marketText(playing ? "Stop automatic slideshow" : "Start automatic slideshow");
     autoplay.setAttribute("aria-pressed", String(!playing));
     schedule();
   }
@@ -420,14 +423,14 @@ function setupGalleryRotation(gallery, step) {
   const toggle = gallery.querySelector("[data-gallery-motion]");
   const controller = new AbortController();
   const eventOptions = { signal: controller.signal };
-  let playing = !reducedMotion.matches;
+  let playing = false;
   let visible = false;
   let timer;
   let touch;
 
   function sync() {
     clearInterval(timer);
-    toggle.setAttribute("aria-label", playing ? "Pause photo slideshow" : "Play photo slideshow");
+    toggle.setAttribute("aria-label", marketText(playing ? "Pause photo slideshow" : "Play photo slideshow"));
     toggle.querySelector("[data-pause-icon]").toggleAttribute("hidden", !playing);
     toggle.querySelector("[data-play-icon]").toggleAttribute("hidden", playing);
     if (playing && visible && !document.hidden) timer = setInterval(() => step(1), 3000);
@@ -557,8 +560,8 @@ function renderDetail(product, routeColor, showBundle) {
               const gift = offer.gift === undefined
                 ? offer.label.split(" + ").slice(1).join(" + ")
                 : [total > paid ? (total - paid) + " free " + (total - paid === 1 ? "bra" : "bras") : "", offer.gift].filter(Boolean).join(" + ");
-              const shipping = offer.shipping === undefined ? "" : offer.shipping ? "+" + pesos(offer.shipping) + " shipping" : "Free shipping";
-              const perPiece = total > 1 ? pesos(Math.round(offer.price / total)) + " per bra" : "";
+              const shipping = offer.shipping === undefined ? "" : offer.shipping ? "+" + money(offer.shipping) + " shipping" : "Free shipping";
+              const perPiece = total > 1 && Number.isFinite(offer.price) ? money(Math.round(offer.price / total)) + " per bra" : "";
               return `<label class="offer-option">
                 <input type="radio" name="offer" value="${index}" ${index === selectedOffer ? "checked" : ""}>
                 <span>
@@ -698,7 +701,7 @@ function renderBag() {
       <div><strong>${product?.name ?? "Saved item"}</strong>
         ${pieces.map((piece, unit) => `<small>Bra ${unit + 1} · ${htmlText(piece.colorName)} · ${htmlText(piece.size)}</small>`).join("")}
         ${offer?.gift ? `<small>${htmlText(offer.gift)}</small>` : ""}
-        <small>${item.count} pack(s)${live ? " · " + pesos((offer?.price ?? live.price) * item.count) : ""}</small>
+        <small>${item.count} pack(s)${live ? " · " + money((offer?.price ?? live.price) * item.count) : ""}</small>
         <button class="text-button" type="button" data-remove="${index}">Remove</button>
       </div>
     </li>`;
@@ -723,10 +726,11 @@ function route() {
   if (product) {
     disposeProductGallery = renderDetail(product, color, option === "bundle");
     window.scrollTo(0, 0);
+    translateMarketCopy(detail);
     detail.querySelector("h1").focus({ preventScroll: true });
     return;
   }
-  document.title = "VELURA | Intimates Philippines";
+  document.title = storefrontTitle;
   if (path === "collection") category = "All";
   if (path === "lace" || path === "everyday") category = path === "lace" ? "Lace" : "Everyday";
   renderProducts();
@@ -787,6 +791,7 @@ async function initializeShop() {
   await loadCheckoutCatalog();
   setupHero();
   setupStorefront();
+  translateMarketCopy(home);
   renderSearch();
   saveBag();
   route();

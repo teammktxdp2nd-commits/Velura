@@ -1,11 +1,40 @@
 import { and, asc, eq, inArray } from "drizzle-orm";
+import type { NextRequest } from "next/server";
+import { LANG_COOKIE } from "@/lib/i18n/dict";
+import { fetchPosProduct } from "@/lib/pos";
 import { db, schema } from "@/db";
 import { getSettings } from "@/lib/settings";
 
 import { STOREFRONT_CODES } from "@/lib/storefront-banner";
 const headers = { "Cache-Control": "no-store" };
 
-export async function GET() {
+async function malaysiaProducts() {
+  const shopId = process.env.POS_MY_SHOP_ID?.trim();
+  const key = process.env.POS_MY_API_KEY || process.env.POS_API_KEY;
+  if (!shopId || !key) return [];
+
+  const signal = AbortSignal.timeout(3000);
+  const requested = await Promise.allSettled(STOREFRONT_CODES.map(async (code) => {
+    const product = await fetchPosProduct(shopId, code, { key, signal });
+    if (!product) return null;
+    const prices = product.variations
+      .filter((variant) => !variant.is_removed && !variant.is_hidden)
+      .map((variant) => variant.retail_price)
+      .filter((price) => Number.isFinite(price) && price > 0);
+    return prices.length ? { code, name: product.name, price: Math.min(...prices) } : null;
+  }));
+  return requested.flatMap((result) => result.status === "fulfilled" && result.value ? [result.value] : []);
+}
+
+export async function GET(request: NextRequest) {
+  if (request.cookies.get(LANG_COOKIE)?.value === "ms") {
+    const [products, settings] = await Promise.all([
+      malaysiaProducts(),
+      getSettings().catch(() => null),
+    ]);
+    return Response.json({ products, appearance: { images: settings?.storefrontAppearance?.images } }, { headers });
+  }
+
   try {
     const { hotlines, storefrontBanner: banner, storefrontAppearance: appearance } = await getSettings();
     const products = await db

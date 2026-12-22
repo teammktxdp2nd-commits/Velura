@@ -67,10 +67,26 @@ let storefrontBanner;
 let storefrontAppearance;
 
 async function loadCheckoutCatalog() {
+  if (malaysia) {
+    for (const product of catalog) {
+      product.offers = [{ label: "1 bra", qty: 1 }];
+      product.shippingAndReturns = [];
+      product.giftNote = "";
+    }
+  }
   try {
     const response = await fetch("/api/storefront/catalog");
     if (!response.ok) return;
     const payload = await response.json();
+    if (malaysia) {
+      storefrontAppearance = { images: payload.appearance?.images };
+      for (const product of catalog) {
+        const local = payload.products.find(({ code }) => code === product.code);
+        if (local?.name) product.name = htmlText(local.name);
+        product.offers = [{ label: "1 bra", qty: 1, price: local?.price }];
+      }
+      return;
+    }
     for (const product of payload.products) liveCatalog.set(product.code, product);
     storefrontBanner = payload.banner;
     storefrontAppearance = payload.appearance;
@@ -130,7 +146,7 @@ function configurePurchase(product, form, getGalleryColour, previewColour) {
     quantity.textContent = count;
     reduce.disabled = count === 1 || !canOrder;
     increase.disabled = count === 20 || !canOrder;
-    buy.textContent = offer.price ? "Buy now · " + pesos(offer.price * count) : "Buy now";
+    buy.textContent = marketText("Buy now") + (offer.price ? " · " + money(offer.price * count) : "");
   }
 
   function renderPieces() {
@@ -138,7 +154,7 @@ function configurePurchase(product, form, getGalleryColour, previewColour) {
     const offer = checkoutOffer(product, index);
     const displayOffer = product.offers[index];
     const saving = (displayOffer.comparePrice ?? 0) - displayOffer.price;
-    priceSummary.innerHTML = offerPriceMarkup(displayOffer, true) + (saving > 0 ? `<span class="price-saving">Save ${pesos(saving)}</span>` : "");
+    priceSummary.innerHTML = offerPriceMarkup(displayOffer, true) + (saving > 0 ? `<span class="price-saving">Save ${money(saving)}</span>` : "");
     shippingSummary.textContent = displayOffer.shipping === 0 ? "Free shipping" : "Shipping calculated at checkout";
     const canOrder = Boolean(offer && availableColours.length);
     buttons.forEach((button) => { button.disabled = !canOrder; });
@@ -253,7 +269,7 @@ function configurePurchase(product, form, getGalleryColour, previewColour) {
   renderPieces();
 }
 
-const CART_KEY = "velura_cart_v1";
+const CART_KEY = malaysia ? "velura_cart_my_v1" : "velura_cart_v1";
 
 const storefrontCoupon = new URLSearchParams(location.search).get("coupon");
 if (storefrontCoupon && /^[A-Za-z0-9_-]{2,40}$/.test(storefrontCoupon)) {
